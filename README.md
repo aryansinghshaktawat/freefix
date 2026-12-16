@@ -192,8 +192,9 @@ under `stale_suppressions`.
 ## Outputs and exit codes
 
 - **`report.html`:** one self-contained file (inline CSS, no JS, no external
-  assets), with severity pills, the ordering explanation, the top 10 active
-  finding cards with evidence, masked/exact diff, apply badge/hint and
+  assets), with severity pills and a fix-status summary (applyable, masked
+  diff, commands-only counts across all active findings), the ordering
+  explanation, the top 10 active finding cards with evidence, masked/exact diff, apply badge/hint and
   commands, a "N more findings" line, suppressed table with reasons,
   stale/expired suppressions, scan stats and the "does not check" list. A
   clean repo shows a green "No findings" box. Every dynamic string is masked

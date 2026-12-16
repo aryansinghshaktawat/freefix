@@ -3,7 +3,7 @@
     "name": "freefix",
     "version": "0.1.0"
   },
-  "scanned_at": "2026-12-16T13:01:14Z",
+  "scanned_at": "2026-12-16T13:44:46Z",
   "inputs": {
     "repo": "broken-repo",
     "account_export": "aws-account.json",
@@ -30,7 +30,7 @@
     "skipped_symlink": [],
     "read_errors": [],
     "detector_errors": {},
-    "duration_ms": 8
+    "duration_ms": 6
   },
   "findings": [
     {

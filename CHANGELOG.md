@@ -2,6 +2,12 @@
 
 All notable changes to freefix are documented here.
 
+## [Unreleased]
+
+- HTML report header now summarises fix status across all active findings:
+  applyable diffs, masked diffs using `freefix patch --reveal`, and
+  commands-only findings (including items below the top-10 card cutoff).
+
 ## [0.1.0] - 2026-12-16
 
 ### Added

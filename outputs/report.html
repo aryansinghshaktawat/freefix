@@ -51,13 +51,18 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 </head>
 <body><main>
 <h1>freefix report</h1>
-<p class="sub">Repository: <strong>broken-repo</strong> &middot; scanned 2026-12-16T13:01:14Z</p>
+<p class="sub">Repository: <strong>broken-repo</strong> &middot; scanned 2026-12-16T13:44:46Z</p>
 <div class="pills">
 <span class="pill sev-critical">critical: 1</span>
 <span class="pill sev-high">high: 8</span>
 <span class="pill sev-medium">medium: 1</span>
 <span class="pill sev-low">low: 4</span>
 <span class="pill" style="background:#475569">suppressed: 1</span>
+</div>
+<div class="pills fix-status">
+<span class="badge badge-ok">9 apply with git apply</span>
+<span class="badge badge-warn">3 masked diffs (use freefix patch --reveal)</span>
+<span class="badge badge-cmd">2 commands only</span>
 </div>
 <h2>How this list is ordered</h2>
 <div class="note-box">score = exposure (16/8/4/2/1) × ease (3/2/1); ties: severity, detector, path, line</div>
@@ -245,7 +250,7 @@ If this repo was ever pushed or shared, the value is in git history; rotate firs
 <h2>Scan stats</h2>
 <ul>
 <li>Files scanned: 18</li>
-<li>Duration: 8 ms</li>
+<li>Duration: 6 ms</li>
 <li>Partially scanned: none</li>
 <li>Skipped binary: static/logo.png</li>
 <li>Skipped large: none</li>
