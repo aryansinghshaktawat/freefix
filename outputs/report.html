@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>freefix report — broken-repo</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px; background: #f4f6f8; color: #17212b;
+       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+       line-height: 1.45; }
+main { max-width: 1050px; margin: 0 auto; }
+h1 { margin: 0 0 4px 0; font-size: 28px; }
+h2 { margin: 28px 0 10px; font-size: 19px; }
+h3 { margin: 0; font-size: 17px; }
+h4 { margin: 10px 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: #55606d; }
+.sub { color: #55606d; margin: 0 0 12px; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+.pill { display: inline-block; border-radius: 999px; padding: 4px 11px; font-size: 13px; font-weight: 600; color: #fff; }
+.sev-critical { background: #b42318; }
+.sev-high { background: #d97706; }
+.sev-medium { background: #6d28d9; }
+.sev-low { background: #0369a1; }
+.note-box { background: #e8eff7; border-left: 4px solid #356fa8; padding: 10px 14px; margin: 14px 0; border-radius: 4px; }
+.clean { background: #e7f6ec; border: 1px solid #48a868; color: #14532d; padding: 18px; border-radius: 8px; font-size: 18px; font-weight: 600; margin: 18px 0; }
+.card { background: #fff; border: 1px solid #d8dee6; border-radius: 8px; padding: 16px 18px; margin: 14px 0; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+.card-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.rank { background: #17212b; color: #fff; border-radius: 5px; padding: 2px 8px; font-weight: 700; font-size: 13px; }
+.fid { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; color: #55606d; }
+.loc { color: #44515f; font-size: 13px; margin: 4px 0 8px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+pre { background: #0f1720; color: #e6edf3; padding: 10px 12px; border-radius: 6px; overflow-x: auto; font-size: 12px; line-height: 1.45; white-space: pre; margin: 8px 0; }
+pre.evidence { background: #18222d; }
+pre.diff span { display: block; white-space: pre; }
+pre.diff .add { color: #7ee787; }
+pre.diff .del { color: #ffa198; }
+pre.diff .hunk { color: #79c0ff; }
+pre.diff .meta { color: #c9d1d9; font-weight: 600; }
+pre.commands { background: #17212b; }
+.why { margin: 8px 0; }
+.badge { display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; margin: 4px 0; }
+.badge-ok { background: #e7f6ec; color: #14532d; border: 1px solid #48a868; }
+.badge-warn { background: #fff4e5; color: #7a3e00; border: 1px solid #d97706; }
+.badge-cmd { background: #eef2f6; color: #334155; border: 1px solid #94a3b8; }
+.muted { color: #55606d; font-size: 13px; }
+table { border-collapse: collapse; width: 100%; background: #fff; }
+th, td { border: 1px solid #d8dee6; padding: 7px 9px; text-align: left; vertical-align: top; font-size: 13px; }
+th { background: #e9eef4; }
+ul { margin: 8px 0; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+</style>
+</head>
+<body><main>
+<h1>freefix report</h1>
+<p class="sub">Repository: <strong>broken-repo</strong> &middot; scanned 2026-12-16T13:01:14Z</p>
+<div class="pills">
+<span class="pill sev-critical">critical: 1</span>
+<span class="pill sev-high">high: 8</span>
+<span class="pill sev-medium">medium: 1</span>
+<span class="pill sev-low">low: 4</span>
+<span class="pill" style="background:#475569">suppressed: 1</span>
+</div>
+<h2>How this list is ordered</h2>
+<div class="note-box">score = exposure (16/8/4/2/1) × ease (3/2/1); ties: severity, detector, path, line</div>
+<h2>Findings</h2>
+<article class="card">
+<div class="card-head">
+<span class="rank">#1</span>
+<span class="pill sev-critical">critical</span>
+<h3>Public wildcard bucket policy on uploads-prod</h3>
+<span class="fid">FF-STO-3f86597c</span>
+</div>
+<div class="loc">export /buckets/0/policy/Statement/0 (line 40)</div>
+<pre class="evidence">{&quot;Sid&quot;:&quot;PublicRead&quot;,&quot;Effect&quot;:&quot;Allow&quot;,&quot;Principal&quot;:&quot;*&quot;,&quot;Action&quot;:&quot;s3:GetObject&quot;,&quot;Resource&quot;:&quot;arn:aws:s3:::uploads-prod/*&quot;}</pre>
+<p class="why">Anyone on the internet can read every object in this bucket without credentials.</p>
+<h4>Diff</h4>
+<pre class="diff"><span class="meta">diff --git a/aws-account.json b/aws-account.json</span><span class="meta">--- a/aws-account.json</span><span class="meta">+++ b/aws-account.json</span><span class="hunk">@@ -40,7 +40,7 @@</span><span class="">           {</span><span class="">             &quot;Sid&quot;: &quot;PublicRead&quot;,</span><span class="">             &quot;Effect&quot;: &quot;Allow&quot;,</span><span class="del">-            &quot;Principal&quot;: &quot;*&quot;,</span><span class="add">+            &quot;Principal&quot;: {&quot;AWS&quot;: &quot;arn:aws:iam::111122223333:root&quot;},</span><span class="">             &quot;Action&quot;: &quot;s3:GetObject&quot;,</span><span class="">             &quot;Resource&quot;: &quot;arn:aws:s3:::uploads-prod/*&quot;</span><span class="">           }</span></pre>
+<span class="badge badge-ok">applies with git apply in the export directory</span>
+<p class="muted">Note: The export is a desired-state snapshot; apply the AWS CLI commands to the live account.</p>
+<h4>Follow-up commands</h4>
+<pre class="commands">aws s3api put-public-access-block --bucket uploads-prod --public-access-block-configuration BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true
+aws s3api put-bucket-policy --bucket uploads-prod --policy file://policy.json
+If files must be public, serve them through CloudFront with Origin Access Control instead.</pre>
+</article>
+<article class="card">
+<div class="card-head">
+<span class="rank">#2</span>
+<span class="pill sev-high">high</span>
+<h3>Stack trace returned to clients</h3>
+<span class="fid">FF-DBG-1819278b</span>
+</div>
+<div class="loc">app/main.py:15</div>
+<pre class="evidence">return jsonify(error=str(exc), trace=traceback.format_exc()), 500</pre>
+<p class="why">Debug mode in production serves stack traces and settings to anyone who triggers an error.</p>
+<h4>Diff</h4>
+<pre class="diff"><span class="meta">diff --git a/app/main.py b/app/main.py</span><span class="meta">--- a/app/main.py</span><span class="meta">+++ b/app/main.py</span><span class="hunk">@@ -12,7 +12,8 @@</span><span class=""> </span><span class=""> @app.errorhandler(Exception)</span><span class=""> def handle_error(exc):</span><span class="del">-    return jsonify(error=str(exc), trace=traceback.format_exc()), 500</span><span class="add">+    app.logger.exception(&quot;unhandled error&quot;)</span><span class="add">+    return jsonify(error=&quot;internal error&quot;), 500</span><span class=""> </span><span class=""> </span><span class=""> if __name__ == &quot;__main__&quot;:</span></pre>
+<span class="badge badge-ok">applies with git apply</span>
+</article>
+<article class="card">
+<div class="card-head">
+<span class="rank">#3</span>
+<span class="pill sev-high">high</span>
+<h3>DEBUG = True in production settings</h3>
+<span class="fid">FF-DBG-b4db3018</span>
+</div>
+<div class="loc">config/production.py:4</div>
+<pre class="evidence">DEBUG = True</pre>
+<p class="why">Debug mode in production serves stack traces and settings to anyone who triggers an error.</p>
+<h4>Diff</h4>
+<pre class="diff"><span class="meta">diff --git a/config/production.py b/config/production.py</span><span class="meta">--- a/config/production.py</span><span class="meta">+++ b/config/production.py</span><span class="hunk">@@ -1,5 +1,5 @@</span><span class=""> &quot;&quot;&quot;Production settings. Loaded when APP_ENV=production.&quot;&quot;&quot;</span><span class=""> from config.settings import *  # noqa: F401,F403</span><span class=""> </span><span class="del">-DEBUG = True</span><span class="add">+DEBUG = False</span><span class=""> ALLOWED_HOSTS = [&quot;orders.example.com&quot;]</span></pre>
+<span class="badge badge-ok">applies with git apply</span>
+</article>
+<article class="card">
+<div class="card-head">
+<span class="rank">#4</span>
+<span class="pill sev-high">high</span>
+<h3>Hardcoded bearer token</h3>
+<span class="fid">FF-SEC-77841c41</span>
+</div>
+<div class="loc">app/client.py:6</div>
+<pre class="evidence">HEADERS = {&quot;Authorization&quot;: &quot;Bearer 9fK2****[len=32]&quot;}</pre>
+<p class="why">Anyone with read access to this repo or its history can call the API as this service.</p>
+<h4>Diff</h4>
+<pre class="diff"><span class="meta">diff --git a/app/client.py b/app/client.py</span><span class="meta">--- a/app/client.py</span><span class="meta">+++ b/app/client.py</span><span class="hunk">@@ -3,7 +3,7 @@</span><span class=""> import requests</span><span class=""> </span><span class=""> API_BASE = &quot;https://api.partner.example.com&quot;</span><span class="del">-HEADERS = {&quot;Authorization&quot;: &quot;Bearer 9fK2****[len=32]&quot;}</span><span class="add">+HEADERS = {&quot;Authorization&quot;: f&quot;Bearer {os.environ[&#x27;PARTNER_API_TOKEN&#x27;]}&quot;}</span><span class=""> </span><span class=""> </span><span class=""> def fetch_orders():</span></pre>
+<span class="badge badge-warn">masked diff; apply with: <code>freefix patch FF-SEC-77841c41 --reveal | git apply</code></span>
+<h4>Follow-up commands</h4>
+<pre class="commands">Move the value into an environment variable or secret manager
+Rotate the exposed credential with its provider; deleting the line does not un-leak it
+If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo.</pre>
+</article>
+<article class="card">
+<div class="card-head">
+<span class="rank">#5</span>
+<span class="pill sev-high">high</span>
+<h3>Hardcoded AWS access key ID</h3>
+<span class="fid">FF-SEC-9337fda5</span>
+</div>
+<div class="loc">config/settings.py:9</div>
+<pre class="evidence">    &quot;access_key_id&quot;: &quot;AKIA****[len=20]&quot;,</pre>
+<p class="why">Anyone with read access to this repo or its history can act as this AWS identity.</p>
+<h4>Diff</h4>
+<pre class="diff"><span class="meta">diff --git a/config/settings.py b/config/settings.py</span><span class="meta">--- a/config/settings.py</span><span class="meta">+++ b/config/settings.py</span><span class="hunk">@@ -6,7 +6,7 @@</span><span class=""> </span><span class=""> AWS = {</span><span class="">     &quot;region&quot;: &quot;ap-south-1&quot;,</span><span class="del">-    &quot;access_key_id&quot;: &quot;AKIA****[len=20]&quot;,</span><span class="add">+    &quot;access_key_id&quot;: os.environ[&quot;AWS_ACCESS_KEY_ID&quot;],</span><span class="">     &quot;secret_access_key&quot;: &quot;wJ8k****[len=40]&quot;,</span><span class="">     &quot;bucket&quot;: &quot;uploads-prod&quot;,</span><span class=""> }</span></pre>
+<span class="badge badge-warn">masked diff; apply with: <code>freefix patch FF-SEC-9337fda5 --reveal | git apply</code></span>
+<h4>Follow-up commands</h4>
+<pre class="commands">aws iam create-access-key --user-name &lt;user&gt;
+Update consumers to use the new access key
+aws iam update-access-key --access-key-id AKIA****[len=20] --status Inactive
+aws iam delete-access-key --access-key-id AKIA****[len=20]
+If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo.</pre>
+</article>
+<article class="card">
+<div class="card-head">
+<span class="rank">#6</span>
+<span class="pill sev-high">high</span>
+<h3>Hardcoded AWS secret access key</h3>
+<span class="fid">FF-SEC-3f6e885b</span>
+</div>
+<div class="loc">config/settings.py:10</div>
+<pre class="evidence">    &quot;secret_access_key&quot;: &quot;wJ8k****[len=40]&quot;,</pre>
+<p class="why">Anyone with read access to this repo or its history can act as this AWS identity.</p>
+<h4>Diff</h4>
+<pre class="diff"><span class="meta">diff --git a/config/settings.py b/config/settings.py</span><span class="meta">--- a/config/settings.py</span><span class="meta">+++ b/config/settings.py</span><span class="hunk">@@ -7,7 +7,7 @@</span><span class=""> AWS = {</span><span class="">     &quot;region&quot;: &quot;ap-south-1&quot;,</span><span class="">     &quot;access_key_id&quot;: &quot;AKIA****[len=20]&quot;,</span><span class="del">-    &quot;secret_access_key&quot;: &quot;wJ8k****[len=40]&quot;,</span><span class="add">+    &quot;secret_access_key&quot;: os.environ[&quot;AWS_SECRET_ACCESS_KEY&quot;],</span><span class="">     &quot;bucket&quot;: &quot;uploads-prod&quot;,</span><span class=""> }</span><span class=""> </span></pre>
+<span class="badge badge-warn">masked diff; apply with: <code>freefix patch FF-SEC-3f6e885b --reveal | git apply</code></span>
+<h4>Follow-up commands</h4>
+<pre class="commands">aws iam create-access-key --user-name &lt;user&gt;
+Update consumers to use the new access key
+aws iam update-access-key --access-key-id wJ8k****[len=40] --status Inactive
+aws iam delete-access-key --access-key-id wJ8k****[len=40]
+If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo.</pre>
+<p class="muted">Also matched: SEC-ENTROPY</p>
+</article>
+<article class="card">
+<div class="card-head">
+<span class="rank">#7</span>
+<span class="pill sev-high">high</span>
+<h3>Private key committed to the repository</h3>
+<span class="fid">FF-SEC-392158b4</span>
+</div>
+<div class="loc">deploy/legacy_deploy_key.pem:1</div>
+<pre class="evidence">-----BEGIN OPENSSH PRIVATE KEY-----
+[5 lines of key material masked]</pre>
+<p class="why">Anyone with read access to this repo or its history can impersonate the service with this private key.</p>
+<span class="badge badge-cmd">commands only</span>
+<h4>Follow-up commands</h4>
+<pre class="commands">Move the private key into a secrets manager or environment variable
+Revoke the key pair and issue a replacement
+If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo.</pre>
+</article>
+<article class="card">
+<div class="card-head">
+<span class="rank">#8</span>
+<span class="pill sev-high">high</span>
+<h3>Committed credentials in .env</h3>
+<span class="fid">FF-CRED-b046ed95</span>
+</div>
+<div class="loc">.env:2</div>
+<pre class="evidence">DATABASE_URL=postgres://orders_app:Xr7p****[len=16]@db.internal:5432/orders (+1 more credential lines)</pre>
+<p class="why">Credentials in a committed .env are readable by everyone with the repo, forever (git history).</p>
+<h4>Diff</h4>
+<pre class="diff"><span class="meta">diff --git a/.gitignore b/.gitignore</span><span class="meta">--- a/.gitignore</span><span class="meta">+++ b/.gitignore</span><span class="hunk">@@ -1,3 +1,4 @@</span><span class=""> __pycache__/</span><span class=""> *.pyc</span><span class=""> .venv/</span><span class="add">+.env</span></pre>
+<span class="badge badge-ok">applies with git apply</span>
+<p class="muted">Note: no git metadata; assumed committed</p>
+<h4>Follow-up commands</h4>
+<pre class="commands">git rm --cached .env
+Rotate: DATABASE_URL, SECRET_KEY
+If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo.</pre>
+</article>
+<article class="card">
+<div class="card-head">
+<span class="rank">#9</span>
+<span class="pill sev-high">high</span>
+<h3>Root account has no MFA</h3>
+<span class="fid">FF-ACC-00e1d834</span>
+</div>
+<div class="loc">export /root/mfa_enabled (line 6)</div>
+<pre class="evidence">&quot;mfa_enabled&quot;: false</pre>
+<p class="why">Without MFA, a leaked root password gives an attacker full control of the AWS account.</p>
+<h4>Diff</h4>
+<pre class="diff"><span class="meta">diff --git a/aws-account.json b/aws-account.json</span><span class="meta">--- a/aws-account.json</span><span class="meta">+++ b/aws-account.json</span><span class="hunk">@@ -3,7 +3,7 @@</span><span class="">   &quot;account_id&quot;: &quot;111122223333&quot;,</span><span class="">   &quot;exported_at&quot;: &quot;2026-12-12T09:00:00Z&quot;,</span><span class="">   &quot;root&quot;: {</span><span class="del">-    &quot;mfa_enabled&quot;: false</span><span class="add">+    &quot;mfa_enabled&quot;: true</span><span class="">   },</span><span class="">   &quot;access_keys&quot;: [</span><span class="">     {</span></pre>
+<span class="badge badge-ok">applies with git apply in the export directory</span>
+<p class="muted">Note: The export is a desired-state snapshot; apply the AWS CLI or console change to the live account.</p>
+<h4>Follow-up commands</h4>
+<pre class="commands">Sign in as root → Security credentials → Assign MFA device (hardware or passkey); store recovery in the company vault; stop using root for daily work.</pre>
+</article>
+<article class="card">
+<div class="card-head">
+<span class="rank">#10</span>
+<span class="pill sev-low">low</span>
+<h3>Unpinned npm dependencies</h3>
+<span class="fid">FF-DEP-c1497cda</span>
+</div>
+<div class="loc">frontend/package.json:6</div>
+<pre class="evidence">&quot;react&quot;: &quot;^18.2.0&quot;, (+1 more: left-pad@~1.3.0)</pre>
+<p class="why">An unpinned dependency means the next install can pull a different, possibly compromised, version without anyone reviewing it.</p>
+<h4>Diff</h4>
+<pre class="diff"><span class="meta">diff --git a/frontend/package.json b/frontend/package.json</span><span class="meta">--- a/frontend/package.json</span><span class="meta">+++ b/frontend/package.json</span><span class="hunk">@@ -3,7 +3,7 @@</span><span class="">   &quot;version&quot;: &quot;1.0.0&quot;,</span><span class="">   &quot;private&quot;: true,</span><span class="">   &quot;dependencies&quot;: {</span><span class="del">-    &quot;react&quot;: &quot;^18.2.0&quot;,</span><span class="del">-    &quot;left-pad&quot;: &quot;~1.3.0&quot;</span><span class="add">+    &quot;react&quot;: &quot;18.2.0&quot;,</span><span class="add">+    &quot;left-pad&quot;: &quot;1.3.0&quot;</span><span class="">   }</span><span class=""> }</span></pre>
+<span class="badge badge-ok">applies with git apply</span>
+</article>
+<p><strong>4 more findings</strong> in findings.json / findings.csv.</p>
+<h2>Suppressed findings</h2>
+<table><thead><tr><th>ID</th><th>Title</th><th>Reason</th><th>Owner</th><th>Expires</th></tr></thead><tbody>
+<tr><td><code>FF-DEP-d5f66652</code></td><td>npm lockfile out of sync with package.json</td><td>left-pad is retained in the frozen vendor bundle; removal is tracked in ENG-142</td><td>aryan</td><td>2027-03-31</td></tr>
+</tbody></table>
+<h2>Stale and expired suppressions</h2>
+<p class="muted">None.</p>
+<h2>Scan stats</h2>
+<ul>
+<li>Files scanned: 18</li>
+<li>Duration: 8 ms</li>
+<li>Partially scanned: none</li>
+<li>Skipped binary: static/logo.png</li>
+<li>Skipped large: none</li>
+<li>Skipped symlink: none</li>
+<li>Read errors: none</li>
+<li>Detector errors: none</li>
+</ul>
+<h2>What this scanner does not check</h2>
+<ul>
+<li>git history (only the current working tree is scanned)</li>
+<li>files larger than 20 MB (only files up to 2 MB get a full scan)</li>
+<li>secrets that are split, concatenated, encoded, or otherwise obfuscated</li>
+<li>token formats beyond AWS, GitHub, Slack and Stripe</li>
+<li>cloud providers other than AWS</li>
+<li>infrastructure as code (Terraform, CloudFormation)</li>
+<li>secrets inside container images</li>
+<li>transitive dependency vulnerabilities</li>
+<li>IAM policies attached to users or roles (only the account export fields modelled here)</li>
+<li>pyproject.toml/Poetry dependency pins</li>
+<li>Yarn/pnpm lock drift</li>
+<li>live verification of keys (the scanner works offline and treats every hit as live)</li>
+</ul>
+<p class="muted">Suppression entries: ignore.yml. Export diffs are desired-state snapshots; run the AWS CLI commands to change the live account.</p>
+</main></body></html>
