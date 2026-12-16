@@ -1,0 +1,540 @@
+{
+  "tool": {
+    "name": "freefix",
+    "version": "0.1.0"
+  },
+  "scanned_at": "2026-12-16T13:01:14Z",
+  "inputs": {
+    "repo": "broken-repo",
+    "account_export": "aws-account.json",
+    "ignore_file": "ignore.yml"
+  },
+  "ordering_rule": "score = exposure (16/8/4/2/1) × ease (3/2/1); ties: severity, detector, path, line",
+  "summary": {
+    "active": 14,
+    "suppressed": 1,
+    "by_severity": {
+      "critical": 1,
+      "high": 8,
+      "medium": 1,
+      "low": 4
+    }
+  },
+  "stats": {
+    "files_scanned": 18,
+    "partially_scanned": [],
+    "skipped_binary": [
+      "static/logo.png"
+    ],
+    "skipped_large": [],
+    "skipped_symlink": [],
+    "read_errors": [],
+    "detector_errors": {},
+    "duration_ms": 8
+  },
+  "findings": [
+    {
+      "id": "FF-STO-3f86597c",
+      "detector": "public_storage",
+      "rule": "STO-POLICY-WILDCARD",
+      "title": "Public wildcard bucket policy on uploads-prod",
+      "severity": "critical",
+      "exposure": 16,
+      "ease": 3,
+      "score": 48,
+      "rank": 1,
+      "location": {
+        "kind": "export",
+        "path": "aws-account.json",
+        "line": 40,
+        "field": "/buckets/0/policy/Statement/0"
+      },
+      "evidence": "{\"Sid\":\"PublicRead\",\"Effect\":\"Allow\",\"Principal\":\"*\",\"Action\":\"s3:GetObject\",\"Resource\":\"arn:aws:s3:::uploads-prod/*\"}",
+      "why": "Anyone on the internet can read every object in this bucket without credentials.",
+      "fix": {
+        "kind": "diff+commands",
+        "diff": "diff --git a/aws-account.json b/aws-account.json\n--- a/aws-account.json\n+++ b/aws-account.json\n@@ -40,7 +40,7 @@\n           {\n             \"Sid\": \"PublicRead\",\n             \"Effect\": \"Allow\",\n-            \"Principal\": \"*\",\n+            \"Principal\": {\"AWS\": \"arn:aws:iam::111122223333:root\"},\n             \"Action\": \"s3:GetObject\",\n             \"Resource\": \"arn:aws:s3:::uploads-prod/*\"\n           }\n",
+        "applies": true,
+        "apply_root": "export_dir",
+        "apply_hint": null,
+        "commands": [
+          "aws s3api put-public-access-block --bucket uploads-prod --public-access-block-configuration BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true",
+          "aws s3api put-bucket-policy --bucket uploads-prod --policy file://policy.json",
+          "If files must be public, serve them through CloudFront with Origin Access Control instead."
+        ],
+        "note": "The export is a desired-state snapshot; apply the AWS CLI commands to the live account."
+      },
+      "also_matched": [],
+      "suppression": null
+    },
+    {
+      "id": "FF-DBG-1819278b",
+      "detector": "debug_in_prod",
+      "rule": "DBG-STACKTRACE",
+      "title": "Stack trace returned to clients",
+      "severity": "high",
+      "exposure": 8,
+      "ease": 3,
+      "score": 24,
+      "rank": 2,
+      "location": {
+        "kind": "file",
+        "path": "app/main.py",
+        "line": 15,
+        "field": null
+      },
+      "evidence": "return jsonify(error=str(exc), trace=traceback.format_exc()), 500",
+      "why": "Debug mode in production serves stack traces and settings to anyone who triggers an error.",
+      "fix": {
+        "kind": "diff",
+        "diff": "diff --git a/app/main.py b/app/main.py\n--- a/app/main.py\n+++ b/app/main.py\n@@ -12,7 +12,8 @@\n \n @app.errorhandler(Exception)\n def handle_error(exc):\n-    return jsonify(error=str(exc), trace=traceback.format_exc()), 500\n+    app.logger.exception(\"unhandled error\")\n+    return jsonify(error=\"internal error\"), 500\n \n \n if __name__ == \"__main__\":\n",
+        "applies": true,
+        "apply_root": "repo",
+        "apply_hint": null,
+        "commands": [],
+        "note": null
+      },
+      "also_matched": [],
+      "suppression": null
+    },
+    {
+      "id": "FF-DBG-b4db3018",
+      "detector": "debug_in_prod",
+      "rule": "DBG-PY-DEBUG",
+      "title": "DEBUG = True in production settings",
+      "severity": "high",
+      "exposure": 8,
+      "ease": 3,
+      "score": 24,
+      "rank": 3,
+      "location": {
+        "kind": "file",
+        "path": "config/production.py",
+        "line": 4,
+        "field": null
+      },
+      "evidence": "DEBUG = True",
+      "why": "Debug mode in production serves stack traces and settings to anyone who triggers an error.",
+      "fix": {
+        "kind": "diff",
+        "diff": "diff --git a/config/production.py b/config/production.py\n--- a/config/production.py\n+++ b/config/production.py\n@@ -1,5 +1,5 @@\n \"\"\"Production settings. Loaded when APP_ENV=production.\"\"\"\n from config.settings import *  # noqa: F401,F403\n \n-DEBUG = True\n+DEBUG = False\n ALLOWED_HOSTS = [\"orders.example.com\"]\n",
+        "applies": true,
+        "apply_root": "repo",
+        "apply_hint": null,
+        "commands": [],
+        "note": null
+      },
+      "also_matched": [],
+      "suppression": null
+    },
+    {
+      "id": "FF-SEC-77841c41",
+      "detector": "hardcoded_secrets",
+      "rule": "SEC-BEARER",
+      "title": "Hardcoded bearer token",
+      "severity": "high",
+      "exposure": 8,
+      "ease": 2,
+      "score": 16,
+      "rank": 4,
+      "location": {
+        "kind": "file",
+        "path": "app/client.py",
+        "line": 6,
+        "field": null
+      },
+      "evidence": "HEADERS = {\"Authorization\": \"Bearer 9fK2****[len=32]\"}",
+      "why": "Anyone with read access to this repo or its history can call the API as this service.",
+      "fix": {
+        "kind": "diff+commands",
+        "diff": "diff --git a/app/client.py b/app/client.py\n--- a/app/client.py\n+++ b/app/client.py\n@@ -3,7 +3,7 @@\n import requests\n \n API_BASE = \"https://api.partner.example.com\"\n-HEADERS = {\"Authorization\": \"Bearer 9fK2****[len=32]\"}\n+HEADERS = {\"Authorization\": f\"Bearer {os.environ['PARTNER_API_TOKEN']}\"}\n \n \n def fetch_orders():\n",
+        "applies": false,
+        "apply_root": "repo",
+        "apply_hint": "freefix patch FF-SEC-77841c41 --reveal | git apply",
+        "commands": [
+          "Move the value into an environment variable or secret manager",
+          "Rotate the exposed credential with its provider; deleting the line does not un-leak it",
+          "If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo."
+        ],
+        "note": null
+      },
+      "also_matched": [],
+      "suppression": null
+    },
+    {
+      "id": "FF-SEC-9337fda5",
+      "detector": "hardcoded_secrets",
+      "rule": "SEC-AWS-ID",
+      "title": "Hardcoded AWS access key ID",
+      "severity": "high",
+      "exposure": 8,
+      "ease": 2,
+      "score": 16,
+      "rank": 5,
+      "location": {
+        "kind": "file",
+        "path": "config/settings.py",
+        "line": 9,
+        "field": null
+      },
+      "evidence": "    \"access_key_id\": \"AKIA****[len=20]\",",
+      "why": "Anyone with read access to this repo or its history can act as this AWS identity.",
+      "fix": {
+        "kind": "diff+commands",
+        "diff": "diff --git a/config/settings.py b/config/settings.py\n--- a/config/settings.py\n+++ b/config/settings.py\n@@ -6,7 +6,7 @@\n \n AWS = {\n     \"region\": \"ap-south-1\",\n-    \"access_key_id\": \"AKIA****[len=20]\",\n+    \"access_key_id\": os.environ[\"AWS_ACCESS_KEY_ID\"],\n     \"secret_access_key\": \"wJ8k****[len=40]\",\n     \"bucket\": \"uploads-prod\",\n }\n",
+        "applies": false,
+        "apply_root": "repo",
+        "apply_hint": "freefix patch FF-SEC-9337fda5 --reveal | git apply",
+        "commands": [
+          "aws iam create-access-key --user-name <user>",
+          "Update consumers to use the new access key",
+          "aws iam update-access-key --access-key-id AKIA****[len=20] --status Inactive",
+          "aws iam delete-access-key --access-key-id AKIA****[len=20]",
+          "If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo."
+        ],
+        "note": null
+      },
+      "also_matched": [],
+      "suppression": null
+    },
+    {
+      "id": "FF-SEC-3f6e885b",
+      "detector": "hardcoded_secrets",
+      "rule": "SEC-AWS-SECRET",
+      "title": "Hardcoded AWS secret access key",
+      "severity": "high",
+      "exposure": 8,
+      "ease": 2,
+      "score": 16,
+      "rank": 6,
+      "location": {
+        "kind": "file",
+        "path": "config/settings.py",
+        "line": 10,
+        "field": null
+      },
+      "evidence": "    \"secret_access_key\": \"wJ8k****[len=40]\",",
+      "why": "Anyone with read access to this repo or its history can act as this AWS identity.",
+      "fix": {
+        "kind": "diff+commands",
+        "diff": "diff --git a/config/settings.py b/config/settings.py\n--- a/config/settings.py\n+++ b/config/settings.py\n@@ -7,7 +7,7 @@\n AWS = {\n     \"region\": \"ap-south-1\",\n     \"access_key_id\": \"AKIA****[len=20]\",\n-    \"secret_access_key\": \"wJ8k****[len=40]\",\n+    \"secret_access_key\": os.environ[\"AWS_SECRET_ACCESS_KEY\"],\n     \"bucket\": \"uploads-prod\",\n }\n \n",
+        "applies": false,
+        "apply_root": "repo",
+        "apply_hint": "freefix patch FF-SEC-3f6e885b --reveal | git apply",
+        "commands": [
+          "aws iam create-access-key --user-name <user>",
+          "Update consumers to use the new access key",
+          "aws iam update-access-key --access-key-id wJ8k****[len=40] --status Inactive",
+          "aws iam delete-access-key --access-key-id wJ8k****[len=40]",
+          "If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo."
+        ],
+        "note": null
+      },
+      "also_matched": [
+        "SEC-ENTROPY"
+      ],
+      "suppression": null
+    },
+    {
+      "id": "FF-SEC-392158b4",
+      "detector": "hardcoded_secrets",
+      "rule": "SEC-PEM",
+      "title": "Private key committed to the repository",
+      "severity": "high",
+      "exposure": 8,
+      "ease": 2,
+      "score": 16,
+      "rank": 7,
+      "location": {
+        "kind": "file",
+        "path": "deploy/legacy_deploy_key.pem",
+        "line": 1,
+        "field": null
+      },
+      "evidence": "-----BEGIN OPENSSH PRIVATE KEY-----\n[5 lines of key material masked]",
+      "why": "Anyone with read access to this repo or its history can impersonate the service with this private key.",
+      "fix": {
+        "kind": "commands",
+        "diff": null,
+        "applies": false,
+        "apply_root": "repo",
+        "apply_hint": null,
+        "commands": [
+          "Move the private key into a secrets manager or environment variable",
+          "Revoke the key pair and issue a replacement",
+          "If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo."
+        ],
+        "note": null
+      },
+      "also_matched": [],
+      "suppression": null
+    },
+    {
+      "id": "FF-CRED-b046ed95",
+      "detector": "committed_creds",
+      "rule": "CRED-ENV-COMMITTED",
+      "title": "Committed credentials in .env",
+      "severity": "high",
+      "exposure": 8,
+      "ease": 2,
+      "score": 16,
+      "rank": 8,
+      "location": {
+        "kind": "file",
+        "path": ".env",
+        "line": 2,
+        "field": null
+      },
+      "evidence": "DATABASE_URL=postgres://orders_app:Xr7p****[len=16]@db.internal:5432/orders (+1 more credential lines)",
+      "why": "Credentials in a committed .env are readable by everyone with the repo, forever (git history).",
+      "fix": {
+        "kind": "diff+commands",
+        "diff": "diff --git a/.gitignore b/.gitignore\n--- a/.gitignore\n+++ b/.gitignore\n@@ -1,3 +1,4 @@\n __pycache__/\n *.pyc\n .venv/\n+.env\n",
+        "applies": true,
+        "apply_root": "repo",
+        "apply_hint": null,
+        "commands": [
+          "git rm --cached .env",
+          "Rotate: DATABASE_URL, SECRET_KEY",
+          "If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo."
+        ],
+        "note": "no git metadata; assumed committed"
+      },
+      "also_matched": [],
+      "suppression": null
+    },
+    {
+      "id": "FF-ACC-00e1d834",
+      "detector": "account_basics",
+      "rule": "ACC-ROOT-MFA",
+      "title": "Root account has no MFA",
+      "severity": "high",
+      "exposure": 8,
+      "ease": 1,
+      "score": 8,
+      "rank": 9,
+      "location": {
+        "kind": "export",
+        "path": "aws-account.json",
+        "line": 6,
+        "field": "/root/mfa_enabled"
+      },
+      "evidence": "\"mfa_enabled\": false",
+      "why": "Without MFA, a leaked root password gives an attacker full control of the AWS account.",
+      "fix": {
+        "kind": "diff+commands",
+        "diff": "diff --git a/aws-account.json b/aws-account.json\n--- a/aws-account.json\n+++ b/aws-account.json\n@@ -3,7 +3,7 @@\n   \"account_id\": \"111122223333\",\n   \"exported_at\": \"2026-12-12T09:00:00Z\",\n   \"root\": {\n-    \"mfa_enabled\": false\n+    \"mfa_enabled\": true\n   },\n   \"access_keys\": [\n     {\n",
+        "applies": true,
+        "apply_root": "export_dir",
+        "apply_hint": null,
+        "commands": [
+          "Sign in as root → Security credentials → Assign MFA device (hardware or passkey); store recovery in the company vault; stop using root for daily work."
+        ],
+        "note": "The export is a desired-state snapshot; apply the AWS CLI or console change to the live account."
+      },
+      "also_matched": [],
+      "suppression": null
+    },
+    {
+      "id": "FF-DEP-c1497cda",
+      "detector": "unpinned_deps",
+      "rule": "DEP-NPM-UNPINNED",
+      "title": "Unpinned npm dependencies",
+      "severity": "low",
+      "exposure": 2,
+      "ease": 3,
+      "score": 6,
+      "rank": 10,
+      "location": {
+        "kind": "file",
+        "path": "frontend/package.json",
+        "line": 6,
+        "field": null
+      },
+      "evidence": "\"react\": \"^18.2.0\", (+1 more: left-pad@~1.3.0)",
+      "why": "An unpinned dependency means the next install can pull a different, possibly compromised, version without anyone reviewing it.",
+      "fix": {
+        "kind": "diff",
+        "diff": "diff --git a/frontend/package.json b/frontend/package.json\n--- a/frontend/package.json\n+++ b/frontend/package.json\n@@ -3,7 +3,7 @@\n   \"version\": \"1.0.0\",\n   \"private\": true,\n   \"dependencies\": {\n-    \"react\": \"^18.2.0\",\n-    \"left-pad\": \"~1.3.0\"\n+    \"react\": \"18.2.0\",\n+    \"left-pad\": \"1.3.0\"\n   }\n }\n",
+        "applies": true,
+        "apply_root": "repo",
+        "apply_hint": null,
+        "commands": [],
+        "note": null
+      },
+      "also_matched": [],
+      "suppression": null
+    },
+    {
+      "id": "FF-DEP-87bba1f1",
+      "detector": "unpinned_deps",
+      "rule": "DEP-PY-UNPINNED",
+      "title": "Unpinned Python dependencies",
+      "severity": "low",
+      "exposure": 2,
+      "ease": 3,
+      "score": 6,
+      "rank": 11,
+      "location": {
+        "kind": "file",
+        "path": "requirements.txt",
+        "line": 1,
+        "field": null
+      },
+      "evidence": "flask>=2.3.2 (+2 more: requests~=2.31.0, gunicorn>=21.2.0)",
+      "why": "An unpinned dependency means the next install can pull a different, possibly compromised, version without anyone reviewing it.",
+      "fix": {
+        "kind": "diff",
+        "diff": "diff --git a/requirements.txt b/requirements.txt\n--- a/requirements.txt\n+++ b/requirements.txt\n@@ -1,4 +1,4 @@\n-flask>=2.3.2\n-requests~=2.31.0\n-gunicorn>=21.2.0\n+flask==2.3.2\n+requests==2.31.0\n+gunicorn==21.2.0\n psycopg2-binary==2.9.9\n",
+        "applies": true,
+        "apply_root": "repo",
+        "apply_hint": null,
+        "commands": [],
+        "note": null
+      },
+      "also_matched": [],
+      "suppression": null
+    },
+    {
+      "id": "FF-ACC-6ea7af1d",
+      "detector": "account_basics",
+      "rule": "ACC-KEY-OLD",
+      "title": "Access key older than 180 days for deploy-bot",
+      "severity": "medium",
+      "exposure": 4,
+      "ease": 1,
+      "score": 4,
+      "rank": 12,
+      "location": {
+        "kind": "export",
+        "path": "aws-account.json",
+        "line": 9,
+        "field": "/access_keys/0"
+      },
+      "evidence": "deploy-bot AKIA****[len=20] Active, created 2025-11-07, 400 days old, last used 2026-12-10",
+      "why": "An access key older than 180 days should be rotated; a leaked key still works until it is deactivated.",
+      "fix": {
+        "kind": "diff+commands",
+        "diff": "diff --git a/aws-account.json b/aws-account.json\n--- a/aws-account.json\n+++ b/aws-account.json\n@@ -9,5 +9,5 @@\n     {\n       \"user\": \"deploy-bot\",\n-      \"status\": \"Active\",\n+      \"status\": \"Inactive\",\n       \"created\": \"2025-11-07T09:00:00Z\",\n       \"last_used\": \"2026-12-10T22:14:00Z\",\n",
+        "applies": true,
+        "apply_root": "export_dir",
+        "apply_hint": null,
+        "commands": [
+          "aws iam create-access-key --user-name deploy-bot",
+          "Update consumers with the new access key",
+          "aws iam update-access-key --access-key-id AKIA****[len=20] --status Inactive",
+          "Wait one week and confirm nothing still uses the old key",
+          "aws iam delete-access-key --access-key-id AKIA****[len=20]"
+        ],
+        "note": "The export is a desired-state snapshot; apply the AWS CLI commands to the live account."
+      },
+      "also_matched": [],
+      "suppression": null
+    },
+    {
+      "id": "FF-DEP-efe934f8",
+      "detector": "unpinned_deps",
+      "rule": "DEP-PY-NOLOCK",
+      "title": "No Python dependency lockfile",
+      "severity": "low",
+      "exposure": 2,
+      "ease": 2,
+      "score": 4,
+      "rank": 13,
+      "location": {
+        "kind": "file",
+        "path": "requirements.txt",
+        "line": 1,
+        "field": null
+      },
+      "evidence": "No Python lockfile (poetry.lock, Pipfile.lock, pdm.lock, uv.lock or hashed requirements) found for requirements.txt.",
+      "why": "An unpinned dependency means the next install can pull a different, possibly compromised, version without anyone reviewing it.",
+      "fix": {
+        "kind": "commands",
+        "diff": null,
+        "applies": false,
+        "apply_root": "repo",
+        "apply_hint": null,
+        "commands": [
+          "pip install pip-tools && pip-compile --generate-hashes -o requirements.txt requirements.in"
+        ],
+        "note": "pip-compile needs network access to resolve versions and cannot be generated offline."
+      },
+      "also_matched": [],
+      "suppression": null
+    },
+    {
+      "id": "FF-STO-c3433d17",
+      "detector": "public_storage",
+      "rule": "STO-ACL-PUBLIC",
+      "title": "Public ACL on marketing-assets",
+      "severity": "low",
+      "exposure": 1,
+      "ease": 3,
+      "score": 3,
+      "rank": 14,
+      "location": {
+        "kind": "export",
+        "path": "aws-account.json",
+        "line": 78,
+        "field": "/buckets/2/acl/canned"
+      },
+      "evidence": "{\"canned\":\"public-read\"}",
+      "why": "Anyone on the internet can read every object in this bucket without credentials.",
+      "fix": {
+        "kind": "diff+commands",
+        "diff": "diff --git a/aws-account.json b/aws-account.json\n--- a/aws-account.json\n+++ b/aws-account.json\n@@ -75,7 +75,7 @@\n     {\n       \"name\": \"marketing-assets\",\n       \"acl\": {\n-        \"canned\": \"public-read\",\n+        \"canned\": \"private\",\n         \"grants\": []\n       },\n       \"public_access_block\": {\n",
+        "applies": true,
+        "apply_root": "export_dir",
+        "apply_hint": null,
+        "commands": [
+          "aws s3api put-bucket-acl --bucket marketing-assets --acl private",
+          "If files must be public, serve them through CloudFront with Origin Access Control instead."
+        ],
+        "note": "The export is a desired-state snapshot; apply the AWS CLI commands to the live account.; bucket tagged as intentionally public; reported at low severity for review"
+      },
+      "also_matched": [],
+      "suppression": null
+    }
+  ],
+  "suppressed": [
+    {
+      "id": "FF-DEP-d5f66652",
+      "detector": "unpinned_deps",
+      "rule": "DEP-NPM-LOCK-DRIFT",
+      "title": "npm lockfile out of sync with package.json",
+      "severity": "low",
+      "exposure": 2,
+      "ease": 2,
+      "score": 4,
+      "rank": null,
+      "location": {
+        "kind": "file",
+        "path": "frontend/package.json",
+        "line": 7,
+        "field": null
+      },
+      "evidence": "Lockfile out of sync: left-pad (missing from package-lock.json root dependencies)",
+      "why": "An unpinned dependency means the next install can pull a different, possibly compromised, version without anyone reviewing it.",
+      "fix": {
+        "kind": "commands",
+        "diff": null,
+        "applies": false,
+        "apply_root": "repo",
+        "apply_hint": null,
+        "commands": [
+          "npm install --package-lock-only"
+        ],
+        "note": "Updates package-lock.json to match package.json; review the diff before committing."
+      },
+      "also_matched": [],
+      "suppression": {
+        "reason": "left-pad is retained in the frozen vendor bundle; removal is tracked in ENG-142",
+        "owner": "aryan",
+        "expires": "2027-03-31"
+      }
+    }
+  ],
+  "stale_suppressions": [],
+  "expired_suppressions": []
+}

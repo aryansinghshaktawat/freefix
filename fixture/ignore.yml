@@ -1,0 +1,6 @@
+# freefix suppressions: every entry needs a reason
+ignore:
+  - id: FF-DEP-d5f66652
+    reason: "left-pad is retained in the frozen vendor bundle; removal is tracked in ENG-142"
+    owner: aryan
+    expires: 2027-03-31
