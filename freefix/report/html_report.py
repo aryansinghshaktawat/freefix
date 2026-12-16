@@ -161,6 +161,25 @@ def render_html(result: ScanResult) -> str:
         f'<span class="pill" style="background:#475569">suppressed: {len(result.suppressed)}</span>'
     )
     parts.append("</div>")
+    apply_count = sum(1 for f in result.active if f.fix.applies)
+    masked_count = sum(
+        1
+        for f in result.active
+        if (not f.fix.applies and f.fix.apply_hint and f.fix.diff)
+    )
+    commands_count = len(result.active) - apply_count - masked_count
+    parts.append('<div class="pills fix-status">')
+    parts.append(
+        f'<span class="badge badge-ok">{apply_count} apply with git apply</span>'
+    )
+    parts.append(
+        f'<span class="badge badge-warn">{masked_count} masked diff'
+        f'{"" if masked_count == 1 else "s"} (use freefix patch --reveal)</span>'
+    )
+    parts.append(
+        f'<span class="badge badge-cmd">{commands_count} commands only</span>'
+    )
+    parts.append("</div>")
 
     parts.append("<h2>How this list is ordered</h2>")
     parts.append(
