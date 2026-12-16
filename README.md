@@ -62,7 +62,7 @@ recommends).
 |---|---|---|
 | `SEC-AWS-ID` | Literal `AKIA` plus 16 uppercase letters/digits not adjacent to key-like characters | Replace quoted literal with env lookup; rotate via `aws iam` commands |
 | `SEC-AWS-SECRET` | Key name containing `secret`, `:` or `=`, then a quoted 40-character base64 value | Replace quoted literal with env lookup; rotate |
-| `SEC-PEM` | PEM private-key armour header; one finding per block | Commands: move to secret manager, revoke and replace |
+| `SEC-PEM` | PEM private-key armour header with at least one key-material line and an END line; one finding per block | Commands: move to secret manager, revoke and replace |
 | `SEC-BEARER` | `Bearer` plus a 20–512-character RFC 6750 token | Python/JS env lookup or commands; rotate token |
 | `SEC-URL-CRED` | Scheme `://`, `user:password@`; only the password is masked | Replace the URL literal with env lookup or commands; rotate password |
 | `SEC-ENTROPY` | Assignment of a quoted 16–256-char value that passes entropy policy | Replace quoted literal or commands; rotate |

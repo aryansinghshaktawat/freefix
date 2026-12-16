@@ -1,0 +1,12 @@
+freefix scan complete: repo=wrongsecrets
+Active findings: 16 (critical: 0, high: 2, medium: 9, low: 5)
+Suppressed: 0 | stale suppressions: 0 | expired suppressions: 0
+Top findings:
+  1. [high] Private key committed to the repository (FF-SEC-407eb2cc) [.ssh/wrongsecrets.keys:1]
+  2. [high] Private key committed to the repository (FF-SEC-a2ff2635) [src/test/resources/RSAprivatekey.pem:1]
+  3. [medium] High-entropy hardcoded secret (FF-SEC-0164f54d) [.devcontainer/devcontainer.json:22]
+Outputs:
+  ../sampling/wrongsecrets/findings.json
+  ../sampling/wrongsecrets/findings.csv
+  ../sampling/wrongsecrets/report.html
+  ../sampling/wrongsecrets/fixes.patch

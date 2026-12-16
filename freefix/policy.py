@@ -7,6 +7,13 @@ import re
 from .config import AWS_KEY_ID_RE, URL_CRED_RE
 from .entropy import classify_charset, shannon  # noqa: F401
 
+# Values that are stored password hashes, not plaintext credentials. Recognise
+# the common modular-crypt prefixes so bcrypt/argon2 values are not reported as
+# hardcoded passwords. Blind spot: a weak hash can still be cracked offline.
+_PASSWORD_HASH_RE = re.compile(
+    r"^\$(?:2[abxy]|argon2(?:id|i|d)?|scrypt|pbkdf2(?:_sha\d+)?)\$"
+)
+
 # P1 ------------------------------------------------------------------------ #
 _FIXTURE_PATH_PARTS = (
     "tests/fixtures/",
@@ -157,6 +164,10 @@ _ENTROPY_SENSITIVE_KEY_RE = re.compile(
 )
 
 
+def is_password_hash(value: str) -> bool:
+    return bool(_PASSWORD_HASH_RE.match(value.strip()))
+
+
 def entropy_should_report(
     key: str | None, value: str, entropy: float, charset: str
 ) -> bool:
@@ -165,6 +176,8 @@ def entropy_should_report(
     if len(value) < 20:
         return False
     if is_placeholder(key, value) or is_known_example_value(value):
+        return False
+    if is_password_hash(value):
         return False
     lowered_key = key.lower()
     # Public keys, fingerprints, hashes and checksums are high-entropy by

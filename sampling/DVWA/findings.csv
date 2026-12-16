@@ -1,0 +1,10 @@
+rank,id,severity,score,exposure,ease,detector,rule,title,path,line,field,evidence,why,fix_kind,fix_applies,apply_hint,diff,commands,suppressed,suppression_reason,suppression_owner
+1,FF-CRED-9cb55aeb,high,16,8,2,committed_creds,CRED-ENV-COMMITTED,Committed credentials in compose.yml,compose.yml,38,,      - MYSQL_PASSWORD=****[len=8],"Credentials in a committed .env are readable by everyone with the repo, forever (git history).",diff+commands,true,,"diff --git a/.gitignore b/.gitignore
+--- a/.gitignore
++++ b/.gitignore
+@@ -17,3 +17,4 @@
+ hackable/uploads/*
+ .DS_Store
+ .DS_Store
++compose.yml
+","git rm --cached compose.yml && Rotate: MYSQL_PASSWORD && If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo.",false,,

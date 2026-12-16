@@ -1,0 +1,11 @@
+freefix scan complete: repo=NodeGoat
+Active findings: 2 (critical: 0, high: 1, medium: 0, low: 1)
+Suppressed: 0 | stale suppressions: 0 | expired suppressions: 0
+Top findings:
+  1. [high] Private key committed to the repository (FF-SEC-bee56583) [artifacts/cert/server.key:1]
+  2. [low] Unpinned npm dependencies (FF-DEP-8779d672) [package.json:9]
+Outputs:
+  ../sampling/NodeGoat/findings.json
+  ../sampling/NodeGoat/findings.csv
+  ../sampling/NodeGoat/report.html
+  ../sampling/NodeGoat/fixes.patch

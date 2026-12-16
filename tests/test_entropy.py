@@ -34,3 +34,12 @@ def test_public_key_is_not_an_entropy_secret():
     assert policy.entropy_should_report(
         "PARTNER_API_TOKEN", value, shannon(value), classify_charset(value)
     )
+
+
+def test_password_hash_is_not_an_entropy_secret():
+    from freefix import policy
+
+    bcrypt = "$2a$10$8Zo/1e8KM8QzqOKqbDlYlONBOzukWXrM.IiyzqHRYDXqwB3gzDsba"
+    assert not policy.entropy_should_report(
+        "password", bcrypt, shannon(bcrypt), classify_charset(bcrypt)
+    )

@@ -1,0 +1,146 @@
+rank,id,severity,score,exposure,ease,detector,rule,title,path,line,field,evidence,why,fix_kind,fix_applies,apply_hint,diff,commands,suppressed,suppression_reason,suppression_owner
+1,FF-SEC-407eb2cc,high,16,8,2,hardcoded_secrets,SEC-PEM,Private key committed to the repository,.ssh/wrongsecrets.keys,1,,"'-----BEGIN OPENSSH PRIVATE KEY-----
+[5 lines of key material masked]",Anyone with read access to this repo or its history can impersonate the service with this private key.,commands,false,,,"Move the private key into a secrets manager or environment variable && Revoke the key pair and issue a replacement && If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo.",false,,
+2,FF-SEC-a2ff2635,high,16,8,2,hardcoded_secrets,SEC-PEM,Private key committed to the repository,src/test/resources/RSAprivatekey.pem,1,,"'-----BEGIN PRIVATE KEY-----
+[1 lines of key material masked]",Anyone with read access to this repo or its history can impersonate the service with this private key.,commands,false,,,"Move the private key into a secrets manager or environment variable && Revoke the key pair and issue a replacement && If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo.",false,,
+3,FF-SEC-0164f54d,medium,8,4,2,hardcoded_secrets,SEC-ENTROPY,High-entropy hardcoded secret,.devcontainer/devcontainer.json,22,,"    ""DEVCONTAINER_SECRET"": ""WSEC****[len=31]""",A high-entropy hardcoded value looks like a live credential anyone with the repo can read.,commands,false,,,"Move the value into an environment variable or secret manager && Rotate the exposed credential with its provider; deleting the line does not un-leak it && If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo.",false,,
+4,FF-SEC-fe02f884,medium,8,4,2,hardcoded_secrets,SEC-ENTROPY,High-entropy hardcoded secret,.github/scripts/.bash_history,350,,"export tempPassword=""i4hQ****[len=44]""",A high-entropy hardcoded value looks like a live credential anyone with the repo can read.,commands,false,,,"Move the value into an environment variable or secret manager && Rotate the exposed credential with its provider; deleting the line does not un-leak it && If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo.",false,,
+5,FF-SEC-653016ec,medium,8,4,2,hardcoded_secrets,SEC-ENTROPY,High-entropy hardcoded secret,.github/workflows/challenge79.yml,16,,"      CHALLENGE_79_KEY: ""8fa2****[len=64]""",A high-entropy hardcoded value looks like a live credential anyone with the repo can read.,commands,false,,,"Move the value into an environment variable or secret manager && Rotate the exposed credential with its provider; deleting the line does not un-leak it && If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo.",false,,
+6,FF-SEC-48de6bef,medium,8,4,2,hardcoded_secrets,SEC-ENTROPY,High-entropy hardcoded secret,src/main/java/org/owasp/wrongsecrets/challenges/docker/Challenge38.java,20,,"    final String key = ""QWER****[len=26]"";",A high-entropy hardcoded value looks like a live credential anyone with the repo can read.,commands,false,,,"Move the value into an environment variable or secret manager && Rotate the exposed credential with its provider; deleting the line does not un-leak it && If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo.",false,,
+7,FF-SEC-0c0d6bac,medium,8,4,2,hardcoded_secrets,SEC-ENTROPY,High-entropy hardcoded secret,src/main/java/org/owasp/wrongsecrets/challenges/docker/Challenge54.java,32,,"    final String encryptedSecret = ""qQJh****[len=44]"";",A high-entropy hardcoded value looks like a live credential anyone with the repo can read.,commands,false,,,"Move the value into an environment variable or secret manager && Rotate the exposed credential with its provider; deleting the line does not un-leak it && If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo.",false,,
+8,FF-SEC-99eefb6c,medium,8,4,2,hardcoded_secrets,SEC-ENTROPY,High-entropy hardcoded secret,src/main/java/org/owasp/wrongsecrets/challenges/docker/Challenge79.java,30,,"  static final String KEY = ""8fa2****[len=64]"";",A high-entropy hardcoded value looks like a live credential anyone with the repo can read.,commands,false,,,"Move the value into an environment variable or secret manager && Rotate the exposed credential with its provider; deleting the line does not un-leak it && If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo.",false,,
+9,FF-SEC-6754da7b,medium,8,4,2,hardcoded_secrets,SEC-ENTROPY,High-entropy hardcoded secret,src/main/java/org/owasp/wrongsecrets/challenges/docker/authchallenge/Challenge37.java,23,,"  private static final String password = ""YjNC****[len=24]"";",A high-entropy hardcoded value looks like a live credential anyone with the repo can read.,commands,false,,,"Move the value into an environment variable or secret manager && Rotate the exposed credential with its provider; deleting the line does not un-leak it && If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo.",false,,
+10,FF-SEC-43584b19,medium,8,4,2,hardcoded_secrets,SEC-ENTROPY,High-entropy hardcoded secret,src/main/resources/executables/secrchallenge.json,3,,"    ""secret"":""7Rwu****[len=44]""",A high-entropy hardcoded value looks like a live credential anyone with the repo can read.,commands,false,,,"Move the value into an environment variable or secret manager && Rotate the exposed credential with its provider; deleting the line does not un-leak it && If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo.",false,,
+11,FF-SEC-1d4f41e9,medium,8,4,2,hardcoded_secrets,SEC-ENTROPY,High-entropy hardcoded secret,src/test/java/org/owasp/wrongsecrets/challenges/docker/Challenge71Test.java,10,,"  private static final String DEFAULT_SECRET = ""WSEC****[len=31]"";",A high-entropy hardcoded value looks like a live credential anyone with the repo can read.,commands,false,,,"Move the value into an environment variable or secret manager && Rotate the exposed credential with its provider; deleting the line does not un-leak it && If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo.",false,,
+12,FF-DEP-1db1f1f0,low,6,2,3,unpinned_deps,DEP-NPM-UNPINNED,Unpinned npm dependencies,js/package.json,18,,"""minimatch"": "">=10.0.1"" (+8 more: bootstrap@^5.3.3, clean-css-cli@^5.6.3, datatables.net@^2.1.8, datatables.net-bs5@^2.1.8, javascript-obfuscator@^4.1.1, minimatch@>=10.0.1, purgecss@^8.0.0, terser@^5.51.2)","An unpinned dependency means the next install can pull a different, possibly compromised, version without anyone reviewing it.",diff,true,,"diff --git a/js/package.json b/js/package.json
+--- a/js/package.json
++++ b/js/package.json
+@@ -15,17 +15,17 @@
+   ""author"": """",
+   ""license"": ""MIT"",
+   ""dependencies"": {
+-    ""minimatch"": "">=10.0.1""
++    ""minimatch"": ""11.0.13""
+   },
+   ""devDependencies"": {
+-    ""bootstrap"": ""^5.3.3"",
+-    ""clean-css-cli"": ""^5.6.3"",
+-    ""datatables.net"": ""^2.1.8"",
+-    ""datatables.net-bs5"": ""^2.1.8"",
+-    ""javascript-obfuscator"": ""^4.1.1"",
+-    ""minimatch"": "">=10.0.1"",
+-    ""purgecss"": ""^8.0.0"",
+-    ""terser"": ""^5.51.2""
++    ""bootstrap"": ""5.3.9"",
++    ""clean-css-cli"": ""5.6.3"",
++    ""datatables.net"": ""2.3.8"",
++    ""datatables.net-bs5"": ""2.3.8"",
++    ""javascript-obfuscator"": ""4.2.2"",
++    ""minimatch"": ""11.0.13"",
++    ""purgecss"": ""8.0.0"",
++    ""terser"": ""5.51.4""
+   },
+   ""allowScripts"": {
+     ""fsevents@2.3.3"": true
+",,false,,
+13,FF-DEP-c66c04ca,low,6,2,3,unpinned_deps,DEP-NPM-UNPINNED,Unpinned npm dependencies,package.json,6,,"""@babel/eslint-parser"": ""^7.25.9"", (+8 more: @babel/preset-env@^7.26.0, @commitlint/config-conventional@^20.0.0, @eslint/eslintrc@^3.1.0, eslint@^9.11.1, eslint-plugin-chai-friendly@^1.0.1, eslint-plugin-cypress@^5.0.0, eslint-plugin-mocha@^11.0.0, globals@^17.0.0)","An unpinned dependency means the next install can pull a different, possibly compromised, version without anyone reviewing it.",diff,true,,"diff --git a/package.json b/package.json
+--- a/package.json
++++ b/package.json
+@@ -3,14 +3,14 @@
+     ""node"": "">=26.0.0""
+   },
+   ""devDependencies"": {
+-    ""@babel/eslint-parser"": ""^7.25.9"",
+-    ""@babel/preset-env"": ""^7.26.0"",
+-    ""@commitlint/config-conventional"": ""^20.0.0"",
+-    ""@eslint/eslintrc"": ""^3.1.0"",
+-    ""eslint"": ""^9.11.1"",
+-    ""eslint-plugin-chai-friendly"": ""^1.0.1"",
+-    ""eslint-plugin-cypress"": ""^5.0.0"",
+-    ""eslint-plugin-mocha"": ""^11.0.0"",
+-    ""globals"": ""^17.0.0""
++    ""@babel/eslint-parser"": ""7.29.13"",
++    ""@babel/preset-env"": ""7.29.14"",
++    ""@commitlint/config-conventional"": ""20.5.3"",
++    ""@eslint/eslintrc"": ""3.3.7"",
++    ""eslint"": ""9.39.5"",
++    ""eslint-plugin-chai-friendly"": ""1.2.1"",
++    ""eslint-plugin-cypress"": ""5.3.0"",
++    ""eslint-plugin-mocha"": ""11.3.0"",
++    ""globals"": ""17.15.0""
+   }
+ }
+",,false,,
+14,FF-DEP-251cfd1c,low,6,2,3,unpinned_deps,DEP-NPM-UNPINNED,Unpinned npm dependencies,src/test/K8s-tests/package.json,9,,"""@commitlint/config-conventional"": ""^19.5.0"", (+11 more: cypress@^15.17.0, cypress-multi-reporters@^1.2.3, eslint@^9.14.0, eslint-plugin-chai-friendly@^1.0.1, eslint-plugin-cypress@^4.1.0, eslint-plugin-mocha@^10.5.0, globals@^15.11.0, mocha@^10.8.2, mochawesome@^7.1.3, mochawesome-report-generator@^6.2.0, test@^3.3.0)","An unpinned dependency means the next install can pull a different, possibly compromised, version without anyone reviewing it.",diff,true,,"diff --git a/src/test/K8s-tests/package.json b/src/test/K8s-tests/package.json
+--- a/src/test/K8s-tests/package.json
++++ b/src/test/K8s-tests/package.json
+@@ -6,19 +6,19 @@
+     ""test"": ""echo \""Error: no test specified\"" && exit 1""
+   },
+   ""devDependencies"": {
+-    ""@commitlint/config-conventional"": ""^19.5.0"",
+-    ""cypress"": ""^15.17.0"",
+-    ""cypress-multi-reporters"": ""^1.2.3"",
+-    ""eslint"": ""^9.14.0"",
+-    ""eslint-plugin-chai-friendly"": ""^1.0.1"",
+-    ""eslint-plugin-cypress"": ""^4.1.0"",
+-    ""eslint-plugin-mocha"": ""^10.5.0"",
+-    ""globals"": ""^15.11.0"",
+-    ""mocha"": ""^10.8.2""
++    ""@commitlint/config-conventional"": ""19.8.1"",
++    ""cypress"": ""15.17.0"",
++    ""cypress-multi-reporters"": ""1.6.4"",
++    ""eslint"": ""9.31.0"",
++    ""eslint-plugin-chai-friendly"": ""1.1.0"",
++    ""eslint-plugin-cypress"": ""4.3.0"",
++    ""eslint-plugin-mocha"": ""10.5.0"",
++    ""globals"": ""15.15.0"",
++    ""mocha"": ""10.8.2""
+   },
+   ""dependencies"": {
+-    ""mochawesome"": ""^7.1.3"",
+-    ""mochawesome-report-generator"": ""^6.2.0"",
+-    ""test"": ""^3.3.0""
++    ""mochawesome"": ""7.1.3"",
++    ""mochawesome-report-generator"": ""6.2.0"",
++    ""test"": ""3.3.0""
+   }
+ }
+",,false,,
+15,FF-DEP-2f68c1ef,low,6,2,3,unpinned_deps,DEP-NPM-UNPINNED,Unpinned npm dependencies,src/test/e2e/package.json,9,,"""@commitlint/config-conventional"": ""^19.5.0"", (+11 more: cypress@^15.17.0, cypress-multi-reporters@^1.2.3, eslint@^9.11.1, eslint-plugin-chai-friendly@^1.0.1, eslint-plugin-cypress@^4.1.0, eslint-plugin-mocha@^10.5.0, globals@^15.9.0, mocha@^12.0.1, mochawesome@^8.0.1, mochawesome-report-generator@^6.2.0, test@^3.3.0)","An unpinned dependency means the next install can pull a different, possibly compromised, version without anyone reviewing it.",diff,true,,"diff --git a/src/test/e2e/package.json b/src/test/e2e/package.json
+--- a/src/test/e2e/package.json
++++ b/src/test/e2e/package.json
+@@ -6,19 +6,19 @@
+     ""test"": ""echo \""Error: no test specified\"" && exit 1""
+   },
+   ""devDependencies"": {
+-    ""@commitlint/config-conventional"": ""^19.5.0"",
+-    ""cypress"": ""^15.17.0"",
+-    ""cypress-multi-reporters"": ""^1.2.3"",
+-    ""eslint"": ""^9.11.1"",
+-    ""eslint-plugin-chai-friendly"": ""^1.0.1"",
+-    ""eslint-plugin-cypress"": ""^4.1.0"",
+-    ""eslint-plugin-mocha"": ""^10.5.0"",
+-    ""globals"": ""^15.9.0"",
+-    ""mocha"": ""^12.0.1""
++    ""@commitlint/config-conventional"": ""19.8.1"",
++    ""cypress"": ""15.17.0"",
++    ""cypress-multi-reporters"": ""1.6.4"",
++    ""eslint"": ""9.31.0"",
++    ""eslint-plugin-chai-friendly"": ""1.1.0"",
++    ""eslint-plugin-cypress"": ""4.3.0"",
++    ""eslint-plugin-mocha"": ""10.5.0"",
++    ""globals"": ""15.15.0"",
++    ""mocha"": ""12.0.1""
+   },
+   ""dependencies"": {
+-    ""mochawesome"": ""^8.0.1"",
+-    ""mochawesome-report-generator"": ""^6.2.0"",
+-    ""test"": ""^3.3.0""
++    ""mochawesome"": ""8.0.1"",
++    ""mochawesome-report-generator"": ""6.3.2"",
++    ""test"": ""3.3.0""
+   }
+ }
+",,false,,
+16,FF-DEP-deaf0795,low,4,2,2,unpinned_deps,DEP-NPM-NOLOCK,No npm dependency lockfile,scripts/review_translate/package.json,1,,No npm lockfile next to scripts/review_translate/package.json.,"An unpinned dependency means the next install can pull a different, possibly compromised, version without anyone reviewing it.",commands,false,,,npm install --package-lock-only,false,,

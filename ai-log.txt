@@ -3,3 +3,5 @@
 - Initial dedup merged repo-level DEP-PY-NOLOCK into the same-line DEP-PY-UNPINNED finding; kept NOLOCK findings distinct because they have a different fix shape.
 - SEC-ENTROPY initially flagged a 60-char base64 PUBLIC_KEY constant as a secret; added policy exclusions for public keys, fingerprints, checksums, digests, hashes and revisions.
 - Added the updated size tiers: 2-20 MB files are streamed for linear-time checks only; over 20 MB skipped without reading.
+- Sampling NodeGoat flagged commented-out bcrypt hashes as SEC-ENTROPY; added password-hash prefixes ($2a$/$2b$/$argon2id$/etc.) to policy.entropy_should_report and documented the offline-cracking blind spot.
+- Sampling wrongsecrets flagged a Java replace("-----BEGIN PRIVATE KEY-----") string as SEC-PEM; detector now requires matching END and at least one non-empty key-material line between them.

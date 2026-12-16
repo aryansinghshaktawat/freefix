@@ -341,28 +341,32 @@ class HardcodedSecretsDetector(Detector):
 
             def emit_pem() -> None:
                 nonlocal in_pem, material_lines
-                evidence = truncate_evidence(
-                    redact_line(pem_header_text, [])
-                    + f"\n[{material_lines} lines of key material masked]"
-                )
-                score = score_rule("SEC-PEM")
-                findings.append(
-                    Finding(
-                        id="",
-                        detector=self.name,
-                        rule="SEC-PEM",
-                        title=TITLE["SEC-PEM"],
-                        severity=score.severity,
-                        exposure=score.exposure,
-                        ease=score.ease,
-                        score=score.score,
-                        rank=None,
-                        location=make_location(rel, pem_header_line),
-                        evidence=evidence,
-                        why=WHY["SEC-PEM"],
-                        fix=commands_fix(_rotate_commands("SEC-PEM", ""), apply_root="repo"),
+                # A header string alone (for example code stripping PEM
+                # armour) is not a private key; require actual key material
+                # between the header and the END line.
+                if material_lines > 0:
+                    evidence = truncate_evidence(
+                        redact_line(pem_header_text, [])
+                        + f"\n[{material_lines} lines of key material masked]"
                     )
-                )
+                    score = score_rule("SEC-PEM")
+                    findings.append(
+                        Finding(
+                            id="",
+                            detector=self.name,
+                            rule="SEC-PEM",
+                            title=TITLE["SEC-PEM"],
+                            severity=score.severity,
+                            exposure=score.exposure,
+                            ease=score.ease,
+                            score=score.score,
+                            rank=None,
+                            location=make_location(rel, pem_header_line),
+                            evidence=evidence,
+                            why=WHY["SEC-PEM"],
+                            fix=commands_fix(_rotate_commands("SEC-PEM", ""), apply_root="repo"),
+                        )
+                    )
                 in_pem = False
                 material_lines = 0
 
@@ -412,7 +416,9 @@ class HardcodedSecretsDetector(Detector):
                                 )
                             )
                 if in_pem:
-                    emit_pem()
+                    # Do not flush an unclosed header-only string at EOF.
+                    in_pem = False
+                    material_lines = 0
             except OSError as exc:
                 ctx.stats.read_errors.append(
                     {"path": rel, "error": type(exc).__name__}
@@ -439,16 +445,23 @@ class HardcodedSecretsDetector(Detector):
                 if PEM_HEADER_RE.search(line):
                     end_idx = idx
                     material_lines = 0
+                    found_end = False
                     for j in range(idx, len(lines)):
                         # j is the 0-based index of line number j + 1, so for
                         # the header at 1-based idx this starts on line idx+1.
                         if PEM_END_RE.search(lines[j]):
                             end_idx = j + 1
+                            found_end = True
                             break
                         if lines[j].strip():
                             material_lines += 1
                         end_idx = j + 1
-                    consumed_until = end_idx
+                    consumed_until = end_idx if found_end else idx
+                    # A header string alone (for example code stripping PEM
+                    # armour) is not a private key; require actual key material
+                    # between the header and the END line.
+                    if not found_end or material_lines == 0:
+                        continue
                     evidence = truncate_evidence(
                         redact_line(line, []) + f"\n[{material_lines} lines of key material masked]"
                     )

@@ -1,0 +1,106 @@
+{
+  "tool": {
+    "name": "freefix",
+    "version": "0.1.0"
+  },
+  "scanned_at": "2026-12-16T00:00:00Z",
+  "inputs": {
+    "repo": "NodeGoat",
+    "account_export": null,
+    "ignore_file": null
+  },
+  "ordering_rule": "score = exposure (16/8/4/2/1) × ease (3/2/1); ties: severity, detector, path, line",
+  "summary": {
+    "active": 2,
+    "suppressed": 0,
+    "by_severity": {
+      "critical": 0,
+      "high": 1,
+      "medium": 0,
+      "low": 1
+    }
+  },
+  "stats": {
+    "files_scanned": 89,
+    "partially_scanned": [],
+    "skipped_binary": [
+      "app/assets/favicon.ico",
+      "app/assets/images/nodegoat_logo.png",
+      "app/assets/images/owasplogo.png"
+    ],
+    "skipped_large": [],
+    "skipped_symlink": [],
+    "read_errors": [],
+    "detector_errors": {},
+    "duration_ms": 276
+  },
+  "findings": [
+    {
+      "id": "FF-SEC-bee56583",
+      "detector": "hardcoded_secrets",
+      "rule": "SEC-PEM",
+      "title": "Private key committed to the repository",
+      "severity": "high",
+      "exposure": 8,
+      "ease": 2,
+      "score": 16,
+      "rank": 1,
+      "location": {
+        "kind": "file",
+        "path": "artifacts/cert/server.key",
+        "line": 1,
+        "field": null
+      },
+      "evidence": "-----BEGIN RSA PRIVATE KEY-----\n[13 lines of key material masked]",
+      "why": "Anyone with read access to this repo or its history can impersonate the service with this private key.",
+      "fix": {
+        "kind": "commands",
+        "diff": null,
+        "applies": false,
+        "apply_root": "repo",
+        "apply_hint": null,
+        "commands": [
+          "Move the private key into a secrets manager or environment variable",
+          "Revoke the key pair and issue a replacement",
+          "If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo."
+        ],
+        "note": null
+      },
+      "also_matched": [],
+      "suppression": null
+    },
+    {
+      "id": "FF-DEP-8779d672",
+      "detector": "unpinned_deps",
+      "rule": "DEP-NPM-UNPINNED",
+      "title": "Unpinned npm dependencies",
+      "severity": "low",
+      "exposure": 2,
+      "ease": 3,
+      "score": 6,
+      "rank": 2,
+      "location": {
+        "kind": "file",
+        "path": "package.json",
+        "line": 9,
+        "field": null
+      },
+      "evidence": "\"body-parser\": \"^1.15.1\", (+30 more: consolidate@^0.14.1, csurf@^1.8.3, dont-sniff-mimetype@^1.0.0, express@^4.13.4, express-session@^1.13.0, forever@^2.0.0, helmet@^2.0.0, mongodb@^2.1.18, serve-favicon@^2.3.0, swig@^1.4.2, underscore@^1.8.3, async@^2.0.0-rc.4, cross-env@^7.0.2, cypress@^3.3.1, grunt@^1.0.3, grunt-cli@^1.2.0, grunt-concurrent@^2.3.0, grunt-contrib-jshint@^3.0.0, grunt-contrib-watch@^1.0.0, grunt-env@latest, grunt-if@https://github.com/binarymist/grunt-if/tarball/master, grunt-jsbeautifier@^0.2.12, grunt-mocha-test@^0.12.7, grunt-npm-install@^0.3.0, grunt-retire@^0.3.12, mocha@^2.4.5, nodemon@^1.19.1, selenium-webdriver@^2.53.2, should@^8.3.1, zaproxy@^0.2.0)",
+      "why": "An unpinned dependency means the next install can pull a different, possibly compromised, version without anyone reviewing it.",
+      "fix": {
+        "kind": "diff",
+        "diff": "diff --git a/package.json b/package.json\n--- a/package.json\n+++ b/package.json\n@@ -6,21 +6,21 @@\n   \"main\": \"server.js\",\n   \"dependencies\": {\n     \"bcrypt-nodejs\": \"0.0.3\",\n-    \"body-parser\": \"^1.15.1\",\n-    \"consolidate\": \"^0.14.1\",\n-    \"csurf\": \"^1.8.3\",\n-    \"dont-sniff-mimetype\": \"^1.0.0\",\n-    \"express\": \"^4.13.4\",\n-    \"express-session\": \"^1.13.0\",\n-    \"forever\": \"^2.0.0\",\n-    \"helmet\": \"^2.0.0\",\n+    \"body-parser\": \"1.18.3\",\n+    \"consolidate\": \"0.14.5\",\n+    \"csurf\": \"1.9.0\",\n+    \"dont-sniff-mimetype\": \"1.0.0\",\n+    \"express\": \"4.16.4\",\n+    \"express-session\": \"1.15.6\",\n+    \"forever\": \"2.0.0\",\n+    \"helmet\": \"2.3.0\",\n     \"marked\": \"0.3.5\",\n-    \"mongodb\": \"^2.1.18\",\n+    \"mongodb\": \"2.2.36\",\n     \"needle\": \"2.2.4\",\n     \"node-esapi\": \"0.0.1\",\n-    \"serve-favicon\": \"^2.3.0\",\n-    \"swig\": \"^1.4.2\",\n-    \"underscore\": \"^1.8.3\"\n+    \"serve-favicon\": \"2.5.0\",\n+    \"swig\": \"1.4.2\",\n+    \"underscore\": \"1.9.1\"\n   },\n   \"comments\": {\n     \"//\": \"a9 insecure components\"\n@@ -39,26 +39,26 @@\n     \"cy:verify\": \"cypress verify\"\n   },\n   \"devDependencies\": {\n-    \"async\": \"^2.0.0-rc.4\",\n-    \"cross-env\": \"^7.0.2\",\n-    \"cypress\": \"^3.3.1\",\n-    \"grunt\": \"^1.0.3\",\n-    \"grunt-cli\": \"^1.2.0\",\n-    \"grunt-concurrent\": \"^2.3.0\",\n-    \"grunt-contrib-jshint\": \"^3.0.0\",\n-    \"grunt-contrib-watch\": \"^1.0.0\",\n-    \"grunt-env\": \"latest\",\n-    \"grunt-if\": \"https://github.com/binarymist/grunt-if/tarball/master\",\n-    \"grunt-jsbeautifier\": \"^0.2.12\",\n-    \"grunt-mocha-test\": \"^0.12.7\",\n-    \"grunt-npm-install\": \"^0.3.0\",\n-    \"grunt-retire\": \"^0.3.12\",\n+    \"async\": \"2.6.1\",\n+    \"cross-env\": \"7.0.2\",\n+    \"cypress\": \"3.3.1\",\n+    \"grunt\": \"1.0.3\",\n+    \"grunt-cli\": \"1.3.2\",\n+    \"grunt-concurrent\": \"2.3.1\",\n+    \"grunt-contrib-jshint\": \"3.2.0\",\n+    \"grunt-contrib-watch\": \"1.1.0\",\n+    \"grunt-env\": \"1.0.1\",\n+    \"grunt-if\": \"0.2.0\",\n+    \"grunt-jsbeautifier\": \"0.2.13\",\n+    \"grunt-mocha-test\": \"0.12.7\",\n+    \"grunt-npm-install\": \"0.3.1\",\n+    \"grunt-retire\": \"0.3.12\",\n     \"jshint\": \"2.12.0\",\n-    \"mocha\": \"^2.4.5\",\n-    \"nodemon\": \"^1.19.1\",\n-    \"selenium-webdriver\": \"^2.53.2\",\n-    \"should\": \"^8.3.1\",\n-    \"zaproxy\": \"^0.2.0\"\n+    \"mocha\": \"2.5.3\",\n+    \"nodemon\": \"1.19.1\",\n+    \"selenium-webdriver\": \"2.53.3\",\n+    \"should\": \"8.4.0\",\n+    \"zaproxy\": \"0.2.0\"\n   },\n   \"repository\": \"https://github.com/OWASP/NodejsGoat\",\n   \"license\": \"Apache 2.0\"\n",
+        "applies": true,
+        "apply_root": "repo",
+        "apply_hint": null,
+        "commands": [],
+        "note": null
+      },
+      "also_matched": [],
+      "suppression": null
+    }
+  ],
+  "suppressed": [],
+  "stale_suppressions": [],
+  "expired_suppressions": []
+}

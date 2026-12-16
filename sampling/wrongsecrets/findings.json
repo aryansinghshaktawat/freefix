@@ -1,0 +1,677 @@
+{
+  "tool": {
+    "name": "freefix",
+    "version": "0.1.0"
+  },
+  "scanned_at": "2026-12-16T00:00:00Z",
+  "inputs": {
+    "repo": "wrongsecrets",
+    "account_export": null,
+    "ignore_file": null
+  },
+  "ordering_rule": "score = exposure (16/8/4/2/1) × ease (3/2/1); ties: severity, detector, path, line",
+  "summary": {
+    "active": 16,
+    "suppressed": 0,
+    "by_severity": {
+      "critical": 0,
+      "high": 2,
+      "medium": 9,
+      "low": 5
+    }
+  },
+  "stats": {
+    "files_scanned": 2191,
+    "partially_scanned": [],
+    "skipped_binary": [
+      "icon.png",
+      "images/1password_logo.png",
+      "images/aws-white_48x29.png",
+      "images/clone-project-2.png",
+      "images/docker_logo.png",
+      "images/edit-config-7.1.png",
+      "images/fill-fields-7.4.png",
+      "images/final-output-8.png",
+      "images/fork-project-1.png",
+      "images/gitguardian_logo.jpeg",
+      "images/jetbrains_logo.png",
+      "images/lombok-processing-4.3.png",
+      "images/lombok-setup-4.2.png",
+      "images/modify-options-7.2.png",
+      "images/open-application-6.1.png",
+      "images/open-maven-5.1.png",
+      "images/open-project-3.1.png",
+      "images/open-settings-4.1.png",
+      "images/open-settings-4.4.png",
+      "images/reload-maven-5.2.png",
+      "images/run-application-6.2.png",
+      "images/screenshot.png",
+      "images/select-options-7.3.png",
+      "images/wait-3.2.png",
+      "src/main/resources/challenges/challenge-70/claude-skill/incident-reporter.skill",
+      "src/main/resources/executables/challenge53",
+      "src/main/resources/executables/wrongsecrets-advanced-c",
+      "src/main/resources/executables/wrongsecrets-advanced-c-arm",
+      "src/main/resources/executables/wrongsecrets-advanced-c-arm-stripped",
+      "src/main/resources/executables/wrongsecrets-advanced-c-linux",
+      "src/main/resources/executables/wrongsecrets-advanced-c-linux-arm",
+      "src/main/resources/executables/wrongsecrets-advanced-c-linux-arm-stripped",
+      "src/main/resources/executables/wrongsecrets-advanced-c-linux-musl",
+      "src/main/resources/executables/wrongsecrets-advanced-c-linux-musl-arm",
+      "src/main/resources/executables/wrongsecrets-advanced-c-linux-musl-arm-stripped",
+      "src/main/resources/executables/wrongsecrets-advanced-c-linux-musl-stripped",
+      "src/main/resources/executables/wrongsecrets-advanced-c-linux-stripped",
+      "src/main/resources/executables/wrongsecrets-advanced-c-stripped",
+      "src/main/resources/executables/wrongsecrets-advanced-c-windows-stripped.exe",
+      "src/main/resources/executables/wrongsecrets-advanced-c-windows.exe",
+      "src/main/resources/executables/wrongsecrets-c",
+      "src/main/resources/executables/wrongsecrets-c-arm",
+      "src/main/resources/executables/wrongsecrets-c-linux",
+      "src/main/resources/executables/wrongsecrets-c-linux-arm",
+      "src/main/resources/executables/wrongsecrets-c-linux-musl",
+      "src/main/resources/executables/wrongsecrets-c-linux-musl-arm",
+      "src/main/resources/executables/wrongsecrets-c-windows.exe",
+      "src/main/resources/executables/wrongsecrets-challenge52-c",
+      "src/main/resources/executables/wrongsecrets-challenge52-c-arm",
+      "src/main/resources/executables/wrongsecrets-challenge52-c-linux",
+      "src/main/resources/executables/wrongsecrets-challenge52-c-linux-arm",
+      "src/main/resources/executables/wrongsecrets-challenge52-c-linux-musl",
+      "src/main/resources/executables/wrongsecrets-challenge52-c-linux-musl-arm copy.exe",
+      "src/main/resources/executables/wrongsecrets-challenge52-c-linux-musl-arm.exe",
+      "src/main/resources/executables/wrongsecrets-challenge52-c-windows copy.exe",
+      "src/main/resources/executables/wrongsecrets-challenge52-c-windows.exe",
+      "src/main/resources/executables/wrongsecrets-challenge53-c",
+      "src/main/resources/executables/wrongsecrets-challenge53-c-arm",
+      "src/main/resources/executables/wrongsecrets-challenge53-c-linux",
+      "src/main/resources/executables/wrongsecrets-challenge53-c-linux-arm",
+      "src/main/resources/executables/wrongsecrets-challenge53-c-linux-musl",
+      "src/main/resources/executables/wrongsecrets-challenge53-c-linux-musl-arm.exe",
+      "src/main/resources/executables/wrongsecrets-challenge53-c-windows.exe",
+      "src/main/resources/executables/wrongsecrets-cplus",
+      "src/main/resources/executables/wrongsecrets-cplus-arm",
+      "src/main/resources/executables/wrongsecrets-cplus-linux",
+      "src/main/resources/executables/wrongsecrets-cplus-linux-arm",
+      "src/main/resources/executables/wrongsecrets-cplus-linux-musl",
+      "src/main/resources/executables/wrongsecrets-cplus-linux-musl-arm",
+      "src/main/resources/executables/wrongsecrets-cplus-windows.exe",
+      "src/main/resources/executables/wrongsecrets-golang",
+      "src/main/resources/executables/wrongsecrets-golang-arm",
+      "src/main/resources/executables/wrongsecrets-golang-linux",
+      "src/main/resources/executables/wrongsecrets-golang-linux-arm",
+      "src/main/resources/executables/wrongsecrets-golang-windows.exe",
+      "src/main/resources/executables/wrongsecrets-java-ctf.jar",
+      "src/main/resources/executables/wrongsecrets-java-obfuscated-ctf.jar",
+      "src/main/resources/executables/wrongsecrets-java-obfuscated.jar",
+      "src/main/resources/executables/wrongsecrets-java.jar",
+      "src/main/resources/executables/wrongsecrets-rust",
+      "src/main/resources/executables/wrongsecrets-rust-arm",
+      "src/main/resources/executables/wrongsecrets-rust-linux",
+      "src/main/resources/executables/wrongsecrets-rust-linux-arm",
+      "src/main/resources/executables/wrongsecrets-rust-linux-musl",
+      "src/main/resources/executables/wrongsecrets-rust-linux-musl-arm",
+      "src/main/resources/executables/wrongsecrets-rust-windows.exe",
+      "src/main/resources/executables/wrongsecrets-swift",
+      "src/main/resources/executables/wrongsecrets-swift-arm",
+      "src/main/resources/executables/wrongsecrets-swift-arm-ctf",
+      "src/main/resources/executables/wrongsecrets-swift-ctf",
+      "src/main/resources/executables/wrongsecrets-swift-linux",
+      "src/main/resources/executables/wrongsecrets-swift-linux-arm",
+      "src/main/resources/executables/wrongsecrets-swift-linux-arm-ctf",
+      "src/main/resources/executables/wrongsecrets-swift-linux-ctf",
+      "src/main/resources/static/android-chrome-192x192.png",
+      "src/main/resources/static/android-chrome-384x384.png",
+      "src/main/resources/static/apple-touch-icon.png",
+      "src/main/resources/static/favicon-162x162.png",
+      "src/main/resources/static/favicon-16x16.png",
+      "src/main/resources/static/favicon-32x32.png",
+      "src/main/resources/static/favicon.ico",
+      "src/main/resources/static/favicon.png",
+      "src/main/resources/static/mstile-150x150.png",
+      "src/main/resources/static/img/og-image.png",
+      "src/test/resources/alibabacreds.kdbx"
+    ],
+    "skipped_large": [
+      "src/main/resources/executables/wrongsecrets-swift-linux-musl",
+      "src/main/resources/executables/wrongsecrets-swift-linux-musl-arm",
+      "src/main/resources/executables/wrongsecrets-swift-linux-musl-arm-ctf",
+      "src/main/resources/executables/wrongsecrets-swift-linux-musl-ctf"
+    ],
+    "skipped_symlink": [],
+    "read_errors": [],
+    "detector_errors": {},
+    "duration_ms": 1804
+  },
+  "findings": [
+    {
+      "id": "FF-SEC-407eb2cc",
+      "detector": "hardcoded_secrets",
+      "rule": "SEC-PEM",
+      "title": "Private key committed to the repository",
+      "severity": "high",
+      "exposure": 8,
+      "ease": 2,
+      "score": 16,
+      "rank": 1,
+      "location": {
+        "kind": "file",
+        "path": ".ssh/wrongsecrets.keys",
+        "line": 1,
+        "field": null
+      },
+      "evidence": "-----BEGIN OPENSSH PRIVATE KEY-----\n[5 lines of key material masked]",
+      "why": "Anyone with read access to this repo or its history can impersonate the service with this private key.",
+      "fix": {
+        "kind": "commands",
+        "diff": null,
+        "applies": false,
+        "apply_root": "repo",
+        "apply_hint": null,
+        "commands": [
+          "Move the private key into a secrets manager or environment variable",
+          "Revoke the key pair and issue a replacement",
+          "If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo."
+        ],
+        "note": null
+      },
+      "also_matched": [],
+      "suppression": null
+    },
+    {
+      "id": "FF-SEC-a2ff2635",
+      "detector": "hardcoded_secrets",
+      "rule": "SEC-PEM",
+      "title": "Private key committed to the repository",
+      "severity": "high",
+      "exposure": 8,
+      "ease": 2,
+      "score": 16,
+      "rank": 2,
+      "location": {
+        "kind": "file",
+        "path": "src/test/resources/RSAprivatekey.pem",
+        "line": 1,
+        "field": null
+      },
+      "evidence": "-----BEGIN PRIVATE KEY-----\n[1 lines of key material masked]",
+      "why": "Anyone with read access to this repo or its history can impersonate the service with this private key.",
+      "fix": {
+        "kind": "commands",
+        "diff": null,
+        "applies": false,
+        "apply_root": "repo",
+        "apply_hint": null,
+        "commands": [
+          "Move the private key into a secrets manager or environment variable",
+          "Revoke the key pair and issue a replacement",
+          "If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo."
+        ],
+        "note": null
+      },
+      "also_matched": [],
+      "suppression": null
+    },
+    {
+      "id": "FF-SEC-0164f54d",
+      "detector": "hardcoded_secrets",
+      "rule": "SEC-ENTROPY",
+      "title": "High-entropy hardcoded secret",
+      "severity": "medium",
+      "exposure": 4,
+      "ease": 2,
+      "score": 8,
+      "rank": 3,
+      "location": {
+        "kind": "file",
+        "path": ".devcontainer/devcontainer.json",
+        "line": 22,
+        "field": null
+      },
+      "evidence": "    \"DEVCONTAINER_SECRET\": \"WSEC****[len=31]\"",
+      "why": "A high-entropy hardcoded value looks like a live credential anyone with the repo can read.",
+      "fix": {
+        "kind": "commands",
+        "diff": null,
+        "applies": false,
+        "apply_root": "repo",
+        "apply_hint": null,
+        "commands": [
+          "Move the value into an environment variable or secret manager",
+          "Rotate the exposed credential with its provider; deleting the line does not un-leak it",
+          "If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo."
+        ],
+        "note": null
+      },
+      "also_matched": [],
+      "suppression": null
+    },
+    {
+      "id": "FF-SEC-fe02f884",
+      "detector": "hardcoded_secrets",
+      "rule": "SEC-ENTROPY",
+      "title": "High-entropy hardcoded secret",
+      "severity": "medium",
+      "exposure": 4,
+      "ease": 2,
+      "score": 8,
+      "rank": 4,
+      "location": {
+        "kind": "file",
+        "path": ".github/scripts/.bash_history",
+        "line": 350,
+        "field": null
+      },
+      "evidence": "export tempPassword=\"i4hQ****[len=44]\"",
+      "why": "A high-entropy hardcoded value looks like a live credential anyone with the repo can read.",
+      "fix": {
+        "kind": "commands",
+        "diff": null,
+        "applies": false,
+        "apply_root": "repo",
+        "apply_hint": null,
+        "commands": [
+          "Move the value into an environment variable or secret manager",
+          "Rotate the exposed credential with its provider; deleting the line does not un-leak it",
+          "If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo."
+        ],
+        "note": null
+      },
+      "also_matched": [],
+      "suppression": null
+    },
+    {
+      "id": "FF-SEC-653016ec",
+      "detector": "hardcoded_secrets",
+      "rule": "SEC-ENTROPY",
+      "title": "High-entropy hardcoded secret",
+      "severity": "medium",
+      "exposure": 4,
+      "ease": 2,
+      "score": 8,
+      "rank": 5,
+      "location": {
+        "kind": "file",
+        "path": ".github/workflows/challenge79.yml",
+        "line": 16,
+        "field": null
+      },
+      "evidence": "      CHALLENGE_79_KEY: \"8fa2****[len=64]\"",
+      "why": "A high-entropy hardcoded value looks like a live credential anyone with the repo can read.",
+      "fix": {
+        "kind": "commands",
+        "diff": null,
+        "applies": false,
+        "apply_root": "repo",
+        "apply_hint": null,
+        "commands": [
+          "Move the value into an environment variable or secret manager",
+          "Rotate the exposed credential with its provider; deleting the line does not un-leak it",
+          "If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo."
+        ],
+        "note": null
+      },
+      "also_matched": [],
+      "suppression": null
+    },
+    {
+      "id": "FF-SEC-48de6bef",
+      "detector": "hardcoded_secrets",
+      "rule": "SEC-ENTROPY",
+      "title": "High-entropy hardcoded secret",
+      "severity": "medium",
+      "exposure": 4,
+      "ease": 2,
+      "score": 8,
+      "rank": 6,
+      "location": {
+        "kind": "file",
+        "path": "src/main/java/org/owasp/wrongsecrets/challenges/docker/Challenge38.java",
+        "line": 20,
+        "field": null
+      },
+      "evidence": "    final String key = \"QWER****[len=26]\";",
+      "why": "A high-entropy hardcoded value looks like a live credential anyone with the repo can read.",
+      "fix": {
+        "kind": "commands",
+        "diff": null,
+        "applies": false,
+        "apply_root": "repo",
+        "apply_hint": null,
+        "commands": [
+          "Move the value into an environment variable or secret manager",
+          "Rotate the exposed credential with its provider; deleting the line does not un-leak it",
+          "If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo."
+        ],
+        "note": null
+      },
+      "also_matched": [],
+      "suppression": null
+    },
+    {
+      "id": "FF-SEC-0c0d6bac",
+      "detector": "hardcoded_secrets",
+      "rule": "SEC-ENTROPY",
+      "title": "High-entropy hardcoded secret",
+      "severity": "medium",
+      "exposure": 4,
+      "ease": 2,
+      "score": 8,
+      "rank": 7,
+      "location": {
+        "kind": "file",
+        "path": "src/main/java/org/owasp/wrongsecrets/challenges/docker/Challenge54.java",
+        "line": 32,
+        "field": null
+      },
+      "evidence": "    final String encryptedSecret = \"qQJh****[len=44]\";",
+      "why": "A high-entropy hardcoded value looks like a live credential anyone with the repo can read.",
+      "fix": {
+        "kind": "commands",
+        "diff": null,
+        "applies": false,
+        "apply_root": "repo",
+        "apply_hint": null,
+        "commands": [
+          "Move the value into an environment variable or secret manager",
+          "Rotate the exposed credential with its provider; deleting the line does not un-leak it",
+          "If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo."
+        ],
+        "note": null
+      },
+      "also_matched": [],
+      "suppression": null
+    },
+    {
+      "id": "FF-SEC-99eefb6c",
+      "detector": "hardcoded_secrets",
+      "rule": "SEC-ENTROPY",
+      "title": "High-entropy hardcoded secret",
+      "severity": "medium",
+      "exposure": 4,
+      "ease": 2,
+      "score": 8,
+      "rank": 8,
+      "location": {
+        "kind": "file",
+        "path": "src/main/java/org/owasp/wrongsecrets/challenges/docker/Challenge79.java",
+        "line": 30,
+        "field": null
+      },
+      "evidence": "  static final String KEY = \"8fa2****[len=64]\";",
+      "why": "A high-entropy hardcoded value looks like a live credential anyone with the repo can read.",
+      "fix": {
+        "kind": "commands",
+        "diff": null,
+        "applies": false,
+        "apply_root": "repo",
+        "apply_hint": null,
+        "commands": [
+          "Move the value into an environment variable or secret manager",
+          "Rotate the exposed credential with its provider; deleting the line does not un-leak it",
+          "If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo."
+        ],
+        "note": null
+      },
+      "also_matched": [],
+      "suppression": null
+    },
+    {
+      "id": "FF-SEC-6754da7b",
+      "detector": "hardcoded_secrets",
+      "rule": "SEC-ENTROPY",
+      "title": "High-entropy hardcoded secret",
+      "severity": "medium",
+      "exposure": 4,
+      "ease": 2,
+      "score": 8,
+      "rank": 9,
+      "location": {
+        "kind": "file",
+        "path": "src/main/java/org/owasp/wrongsecrets/challenges/docker/authchallenge/Challenge37.java",
+        "line": 23,
+        "field": null
+      },
+      "evidence": "  private static final String password = \"YjNC****[len=24]\";",
+      "why": "A high-entropy hardcoded value looks like a live credential anyone with the repo can read.",
+      "fix": {
+        "kind": "commands",
+        "diff": null,
+        "applies": false,
+        "apply_root": "repo",
+        "apply_hint": null,
+        "commands": [
+          "Move the value into an environment variable or secret manager",
+          "Rotate the exposed credential with its provider; deleting the line does not un-leak it",
+          "If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo."
+        ],
+        "note": null
+      },
+      "also_matched": [],
+      "suppression": null
+    },
+    {
+      "id": "FF-SEC-43584b19",
+      "detector": "hardcoded_secrets",
+      "rule": "SEC-ENTROPY",
+      "title": "High-entropy hardcoded secret",
+      "severity": "medium",
+      "exposure": 4,
+      "ease": 2,
+      "score": 8,
+      "rank": 10,
+      "location": {
+        "kind": "file",
+        "path": "src/main/resources/executables/secrchallenge.json",
+        "line": 3,
+        "field": null
+      },
+      "evidence": "    \"secret\":\"7Rwu****[len=44]\"",
+      "why": "A high-entropy hardcoded value looks like a live credential anyone with the repo can read.",
+      "fix": {
+        "kind": "commands",
+        "diff": null,
+        "applies": false,
+        "apply_root": "repo",
+        "apply_hint": null,
+        "commands": [
+          "Move the value into an environment variable or secret manager",
+          "Rotate the exposed credential with its provider; deleting the line does not un-leak it",
+          "If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo."
+        ],
+        "note": null
+      },
+      "also_matched": [],
+      "suppression": null
+    },
+    {
+      "id": "FF-SEC-1d4f41e9",
+      "detector": "hardcoded_secrets",
+      "rule": "SEC-ENTROPY",
+      "title": "High-entropy hardcoded secret",
+      "severity": "medium",
+      "exposure": 4,
+      "ease": 2,
+      "score": 8,
+      "rank": 11,
+      "location": {
+        "kind": "file",
+        "path": "src/test/java/org/owasp/wrongsecrets/challenges/docker/Challenge71Test.java",
+        "line": 10,
+        "field": null
+      },
+      "evidence": "  private static final String DEFAULT_SECRET = \"WSEC****[len=31]\";",
+      "why": "A high-entropy hardcoded value looks like a live credential anyone with the repo can read.",
+      "fix": {
+        "kind": "commands",
+        "diff": null,
+        "applies": false,
+        "apply_root": "repo",
+        "apply_hint": null,
+        "commands": [
+          "Move the value into an environment variable or secret manager",
+          "Rotate the exposed credential with its provider; deleting the line does not un-leak it",
+          "If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo."
+        ],
+        "note": null
+      },
+      "also_matched": [],
+      "suppression": null
+    },
+    {
+      "id": "FF-DEP-1db1f1f0",
+      "detector": "unpinned_deps",
+      "rule": "DEP-NPM-UNPINNED",
+      "title": "Unpinned npm dependencies",
+      "severity": "low",
+      "exposure": 2,
+      "ease": 3,
+      "score": 6,
+      "rank": 12,
+      "location": {
+        "kind": "file",
+        "path": "js/package.json",
+        "line": 18,
+        "field": null
+      },
+      "evidence": "\"minimatch\": \">=10.0.1\" (+8 more: bootstrap@^5.3.3, clean-css-cli@^5.6.3, datatables.net@^2.1.8, datatables.net-bs5@^2.1.8, javascript-obfuscator@^4.1.1, minimatch@>=10.0.1, purgecss@^8.0.0, terser@^5.51.2)",
+      "why": "An unpinned dependency means the next install can pull a different, possibly compromised, version without anyone reviewing it.",
+      "fix": {
+        "kind": "diff",
+        "diff": "diff --git a/js/package.json b/js/package.json\n--- a/js/package.json\n+++ b/js/package.json\n@@ -15,17 +15,17 @@\n   \"author\": \"\",\n   \"license\": \"MIT\",\n   \"dependencies\": {\n-    \"minimatch\": \">=10.0.1\"\n+    \"minimatch\": \"11.0.13\"\n   },\n   \"devDependencies\": {\n-    \"bootstrap\": \"^5.3.3\",\n-    \"clean-css-cli\": \"^5.6.3\",\n-    \"datatables.net\": \"^2.1.8\",\n-    \"datatables.net-bs5\": \"^2.1.8\",\n-    \"javascript-obfuscator\": \"^4.1.1\",\n-    \"minimatch\": \">=10.0.1\",\n-    \"purgecss\": \"^8.0.0\",\n-    \"terser\": \"^5.51.2\"\n+    \"bootstrap\": \"5.3.9\",\n+    \"clean-css-cli\": \"5.6.3\",\n+    \"datatables.net\": \"2.3.8\",\n+    \"datatables.net-bs5\": \"2.3.8\",\n+    \"javascript-obfuscator\": \"4.2.2\",\n+    \"minimatch\": \"11.0.13\",\n+    \"purgecss\": \"8.0.0\",\n+    \"terser\": \"5.51.4\"\n   },\n   \"allowScripts\": {\n     \"fsevents@2.3.3\": true\n",
+        "applies": true,
+        "apply_root": "repo",
+        "apply_hint": null,
+        "commands": [],
+        "note": null
+      },
+      "also_matched": [
+        "DEP-NPM-LOCK-DRIFT"
+      ],
+      "suppression": null
+    },
+    {
+      "id": "FF-DEP-c66c04ca",
+      "detector": "unpinned_deps",
+      "rule": "DEP-NPM-UNPINNED",
+      "title": "Unpinned npm dependencies",
+      "severity": "low",
+      "exposure": 2,
+      "ease": 3,
+      "score": 6,
+      "rank": 13,
+      "location": {
+        "kind": "file",
+        "path": "package.json",
+        "line": 6,
+        "field": null
+      },
+      "evidence": "\"@babel/eslint-parser\": \"^7.25.9\", (+8 more: @babel/preset-env@^7.26.0, @commitlint/config-conventional@^20.0.0, @eslint/eslintrc@^3.1.0, eslint@^9.11.1, eslint-plugin-chai-friendly@^1.0.1, eslint-plugin-cypress@^5.0.0, eslint-plugin-mocha@^11.0.0, globals@^17.0.0)",
+      "why": "An unpinned dependency means the next install can pull a different, possibly compromised, version without anyone reviewing it.",
+      "fix": {
+        "kind": "diff",
+        "diff": "diff --git a/package.json b/package.json\n--- a/package.json\n+++ b/package.json\n@@ -3,14 +3,14 @@\n     \"node\": \">=26.0.0\"\n   },\n   \"devDependencies\": {\n-    \"@babel/eslint-parser\": \"^7.25.9\",\n-    \"@babel/preset-env\": \"^7.26.0\",\n-    \"@commitlint/config-conventional\": \"^20.0.0\",\n-    \"@eslint/eslintrc\": \"^3.1.0\",\n-    \"eslint\": \"^9.11.1\",\n-    \"eslint-plugin-chai-friendly\": \"^1.0.1\",\n-    \"eslint-plugin-cypress\": \"^5.0.0\",\n-    \"eslint-plugin-mocha\": \"^11.0.0\",\n-    \"globals\": \"^17.0.0\"\n+    \"@babel/eslint-parser\": \"7.29.13\",\n+    \"@babel/preset-env\": \"7.29.14\",\n+    \"@commitlint/config-conventional\": \"20.5.3\",\n+    \"@eslint/eslintrc\": \"3.3.7\",\n+    \"eslint\": \"9.39.5\",\n+    \"eslint-plugin-chai-friendly\": \"1.2.1\",\n+    \"eslint-plugin-cypress\": \"5.3.0\",\n+    \"eslint-plugin-mocha\": \"11.3.0\",\n+    \"globals\": \"17.15.0\"\n   }\n }\n",
+        "applies": true,
+        "apply_root": "repo",
+        "apply_hint": null,
+        "commands": [],
+        "note": null
+      },
+      "also_matched": [],
+      "suppression": null
+    },
+    {
+      "id": "FF-DEP-251cfd1c",
+      "detector": "unpinned_deps",
+      "rule": "DEP-NPM-UNPINNED",
+      "title": "Unpinned npm dependencies",
+      "severity": "low",
+      "exposure": 2,
+      "ease": 3,
+      "score": 6,
+      "rank": 14,
+      "location": {
+        "kind": "file",
+        "path": "src/test/K8s-tests/package.json",
+        "line": 9,
+        "field": null
+      },
+      "evidence": "\"@commitlint/config-conventional\": \"^19.5.0\", (+11 more: cypress@^15.17.0, cypress-multi-reporters@^1.2.3, eslint@^9.14.0, eslint-plugin-chai-friendly@^1.0.1, eslint-plugin-cypress@^4.1.0, eslint-plugin-mocha@^10.5.0, globals@^15.11.0, mocha@^10.8.2, mochawesome@^7.1.3, mochawesome-report-generator@^6.2.0, test@^3.3.0)",
+      "why": "An unpinned dependency means the next install can pull a different, possibly compromised, version without anyone reviewing it.",
+      "fix": {
+        "kind": "diff",
+        "diff": "diff --git a/src/test/K8s-tests/package.json b/src/test/K8s-tests/package.json\n--- a/src/test/K8s-tests/package.json\n+++ b/src/test/K8s-tests/package.json\n@@ -6,19 +6,19 @@\n     \"test\": \"echo \\\"Error: no test specified\\\" && exit 1\"\n   },\n   \"devDependencies\": {\n-    \"@commitlint/config-conventional\": \"^19.5.0\",\n-    \"cypress\": \"^15.17.0\",\n-    \"cypress-multi-reporters\": \"^1.2.3\",\n-    \"eslint\": \"^9.14.0\",\n-    \"eslint-plugin-chai-friendly\": \"^1.0.1\",\n-    \"eslint-plugin-cypress\": \"^4.1.0\",\n-    \"eslint-plugin-mocha\": \"^10.5.0\",\n-    \"globals\": \"^15.11.0\",\n-    \"mocha\": \"^10.8.2\"\n+    \"@commitlint/config-conventional\": \"19.8.1\",\n+    \"cypress\": \"15.17.0\",\n+    \"cypress-multi-reporters\": \"1.6.4\",\n+    \"eslint\": \"9.31.0\",\n+    \"eslint-plugin-chai-friendly\": \"1.1.0\",\n+    \"eslint-plugin-cypress\": \"4.3.0\",\n+    \"eslint-plugin-mocha\": \"10.5.0\",\n+    \"globals\": \"15.15.0\",\n+    \"mocha\": \"10.8.2\"\n   },\n   \"dependencies\": {\n-    \"mochawesome\": \"^7.1.3\",\n-    \"mochawesome-report-generator\": \"^6.2.0\",\n-    \"test\": \"^3.3.0\"\n+    \"mochawesome\": \"7.1.3\",\n+    \"mochawesome-report-generator\": \"6.2.0\",\n+    \"test\": \"3.3.0\"\n   }\n }\n",
+        "applies": true,
+        "apply_root": "repo",
+        "apply_hint": null,
+        "commands": [],
+        "note": null
+      },
+      "also_matched": [],
+      "suppression": null
+    },
+    {
+      "id": "FF-DEP-2f68c1ef",
+      "detector": "unpinned_deps",
+      "rule": "DEP-NPM-UNPINNED",
+      "title": "Unpinned npm dependencies",
+      "severity": "low",
+      "exposure": 2,
+      "ease": 3,
+      "score": 6,
+      "rank": 15,
+      "location": {
+        "kind": "file",
+        "path": "src/test/e2e/package.json",
+        "line": 9,
+        "field": null
+      },
+      "evidence": "\"@commitlint/config-conventional\": \"^19.5.0\", (+11 more: cypress@^15.17.0, cypress-multi-reporters@^1.2.3, eslint@^9.11.1, eslint-plugin-chai-friendly@^1.0.1, eslint-plugin-cypress@^4.1.0, eslint-plugin-mocha@^10.5.0, globals@^15.9.0, mocha@^12.0.1, mochawesome@^8.0.1, mochawesome-report-generator@^6.2.0, test@^3.3.0)",
+      "why": "An unpinned dependency means the next install can pull a different, possibly compromised, version without anyone reviewing it.",
+      "fix": {
+        "kind": "diff",
+        "diff": "diff --git a/src/test/e2e/package.json b/src/test/e2e/package.json\n--- a/src/test/e2e/package.json\n+++ b/src/test/e2e/package.json\n@@ -6,19 +6,19 @@\n     \"test\": \"echo \\\"Error: no test specified\\\" && exit 1\"\n   },\n   \"devDependencies\": {\n-    \"@commitlint/config-conventional\": \"^19.5.0\",\n-    \"cypress\": \"^15.17.0\",\n-    \"cypress-multi-reporters\": \"^1.2.3\",\n-    \"eslint\": \"^9.11.1\",\n-    \"eslint-plugin-chai-friendly\": \"^1.0.1\",\n-    \"eslint-plugin-cypress\": \"^4.1.0\",\n-    \"eslint-plugin-mocha\": \"^10.5.0\",\n-    \"globals\": \"^15.9.0\",\n-    \"mocha\": \"^12.0.1\"\n+    \"@commitlint/config-conventional\": \"19.8.1\",\n+    \"cypress\": \"15.17.0\",\n+    \"cypress-multi-reporters\": \"1.6.4\",\n+    \"eslint\": \"9.31.0\",\n+    \"eslint-plugin-chai-friendly\": \"1.1.0\",\n+    \"eslint-plugin-cypress\": \"4.3.0\",\n+    \"eslint-plugin-mocha\": \"10.5.0\",\n+    \"globals\": \"15.15.0\",\n+    \"mocha\": \"12.0.1\"\n   },\n   \"dependencies\": {\n-    \"mochawesome\": \"^8.0.1\",\n-    \"mochawesome-report-generator\": \"^6.2.0\",\n-    \"test\": \"^3.3.0\"\n+    \"mochawesome\": \"8.0.1\",\n+    \"mochawesome-report-generator\": \"6.3.2\",\n+    \"test\": \"3.3.0\"\n   }\n }\n",
+        "applies": true,
+        "apply_root": "repo",
+        "apply_hint": null,
+        "commands": [],
+        "note": null
+      },
+      "also_matched": [],
+      "suppression": null
+    },
+    {
+      "id": "FF-DEP-deaf0795",
+      "detector": "unpinned_deps",
+      "rule": "DEP-NPM-NOLOCK",
+      "title": "No npm dependency lockfile",
+      "severity": "low",
+      "exposure": 2,
+      "ease": 2,
+      "score": 4,
+      "rank": 16,
+      "location": {
+        "kind": "file",
+        "path": "scripts/review_translate/package.json",
+        "line": 1,
+        "field": null
+      },
+      "evidence": "No npm lockfile next to scripts/review_translate/package.json.",
+      "why": "An unpinned dependency means the next install can pull a different, possibly compromised, version without anyone reviewing it.",
+      "fix": {
+        "kind": "commands",
+        "diff": null,
+        "applies": false,
+        "apply_root": "repo",
+        "apply_hint": null,
+        "commands": [
+          "npm install --package-lock-only"
+        ],
+        "note": "Creates a lockfile from package.json; needs registry access."
+      },
+      "also_matched": [],
+      "suppression": null
+    }
+  ],
+  "suppressed": [],
+  "stale_suppressions": [],
+  "expired_suppressions": []
+}

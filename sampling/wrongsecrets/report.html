@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>freefix report — wrongsecrets</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px; background: #f4f6f8; color: #17212b;
+       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+       line-height: 1.45; }
+main { max-width: 1050px; margin: 0 auto; }
+h1 { margin: 0 0 4px 0; font-size: 28px; }
+h2 { margin: 28px 0 10px; font-size: 19px; }
+h3 { margin: 0; font-size: 17px; }
+h4 { margin: 10px 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: #55606d; }
+.sub { color: #55606d; margin: 0 0 12px; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+.pill { display: inline-block; border-radius: 999px; padding: 4px 11px; font-size: 13px; font-weight: 600; color: #fff; }
+.sev-critical { background: #b42318; }
+.sev-high { background: #d97706; }
+.sev-medium { background: #6d28d9; }
+.sev-low { background: #0369a1; }
+.note-box { background: #e8eff7; border-left: 4px solid #356fa8; padding: 10px 14px; margin: 14px 0; border-radius: 4px; }
+.clean { background: #e7f6ec; border: 1px solid #48a868; color: #14532d; padding: 18px; border-radius: 8px; font-size: 18px; font-weight: 600; margin: 18px 0; }
+.card { background: #fff; border: 1px solid #d8dee6; border-radius: 8px; padding: 16px 18px; margin: 14px 0; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+.card-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.rank { background: #17212b; color: #fff; border-radius: 5px; padding: 2px 8px; font-weight: 700; font-size: 13px; }
+.fid { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; color: #55606d; }
+.loc { color: #44515f; font-size: 13px; margin: 4px 0 8px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+pre { background: #0f1720; color: #e6edf3; padding: 10px 12px; border-radius: 6px; overflow-x: auto; font-size: 12px; line-height: 1.45; white-space: pre; margin: 8px 0; }
+pre.evidence { background: #18222d; }
+pre.diff span { display: block; white-space: pre; }
+pre.diff .add { color: #7ee787; }
+pre.diff .del { color: #ffa198; }
+pre.diff .hunk { color: #79c0ff; }
+pre.diff .meta { color: #c9d1d9; font-weight: 600; }
+pre.commands { background: #17212b; }
+.why { margin: 8px 0; }
+.badge { display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; margin: 4px 0; }
+.badge-ok { background: #e7f6ec; color: #14532d; border: 1px solid #48a868; }
+.badge-warn { background: #fff4e5; color: #7a3e00; border: 1px solid #d97706; }
+.badge-cmd { background: #eef2f6; color: #334155; border: 1px solid #94a3b8; }
+.muted { color: #55606d; font-size: 13px; }
+table { border-collapse: collapse; width: 100%; background: #fff; }
+th, td { border: 1px solid #d8dee6; padding: 7px 9px; text-align: left; vertical-align: top; font-size: 13px; }
+th { background: #e9eef4; }
+ul { margin: 8px 0; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+</style>
+</head>
+<body><main>
+<h1>freefix report</h1>
+<p class="sub">Repository: <strong>wrongsecrets</strong> &middot; scanned 2026-12-16T00:00:00Z</p>
+<div class="pills">
+<span class="pill sev-critical">critical: 0</span>
+<span class="pill sev-high">high: 2</span>
+<span class="pill sev-medium">medium: 9</span>
+<span class="pill sev-low">low: 5</span>
+<span class="pill" style="background:#475569">suppressed: 0</span>
+</div>
+<div class="pills fix-status">
+<span class="badge badge-ok">4 apply with git apply</span>
+<span class="badge badge-warn">0 masked diffs (use freefix patch --reveal)</span>
+<span class="badge badge-cmd">12 commands only</span>
+</div>
+<h2>How this list is ordered</h2>
+<div class="note-box">score = exposure (16/8/4/2/1) × ease (3/2/1); ties: severity, detector, path, line</div>
+<h2>Findings</h2>
+<article class="card">
+<div class="card-head">
+<span class="rank">#1</span>
+<span class="pill sev-high">high</span>
+<h3>Private key committed to the repository</h3>
+<span class="fid">FF-SEC-407eb2cc</span>
+</div>
+<div class="loc">.ssh/wrongsecrets.keys:1</div>
+<pre class="evidence">-----BEGIN OPENSSH PRIVATE KEY-----
+[5 lines of key material masked]</pre>
+<p class="why">Anyone with read access to this repo or its history can impersonate the service with this private key.</p>
+<span class="badge badge-cmd">commands only</span>
+<h4>Follow-up commands</h4>
+<pre class="commands">Move the private key into a secrets manager or environment variable
+Revoke the key pair and issue a replacement
+If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo.</pre>
+</article>
+<article class="card">
+<div class="card-head">
+<span class="rank">#2</span>
+<span class="pill sev-high">high</span>
+<h3>Private key committed to the repository</h3>
+<span class="fid">FF-SEC-a2ff2635</span>
+</div>
+<div class="loc">src/test/resources/RSAprivatekey.pem:1</div>
+<pre class="evidence">-----BEGIN PRIVATE KEY-----
+[1 lines of key material masked]</pre>
+<p class="why">Anyone with read access to this repo or its history can impersonate the service with this private key.</p>
+<span class="badge badge-cmd">commands only</span>
+<h4>Follow-up commands</h4>
+<pre class="commands">Move the private key into a secrets manager or environment variable
+Revoke the key pair and issue a replacement
+If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo.</pre>
+</article>
+<article class="card">
+<div class="card-head">
+<span class="rank">#3</span>
+<span class="pill sev-medium">medium</span>
+<h3>High-entropy hardcoded secret</h3>
+<span class="fid">FF-SEC-0164f54d</span>
+</div>
+<div class="loc">.devcontainer/devcontainer.json:22</div>
+<pre class="evidence">    &quot;DEVCONTAINER_SECRET&quot;: &quot;WSEC****[len=31]&quot;</pre>
+<p class="why">A high-entropy hardcoded value looks like a live credential anyone with the repo can read.</p>
+<span class="badge badge-cmd">commands only</span>
+<h4>Follow-up commands</h4>
+<pre class="commands">Move the value into an environment variable or secret manager
+Rotate the exposed credential with its provider; deleting the line does not un-leak it
+If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo.</pre>
+</article>
+<article class="card">
+<div class="card-head">
+<span class="rank">#4</span>
+<span class="pill sev-medium">medium</span>
+<h3>High-entropy hardcoded secret</h3>
+<span class="fid">FF-SEC-fe02f884</span>
+</div>
+<div class="loc">.github/scripts/.bash_history:350</div>
+<pre class="evidence">export tempPassword=&quot;i4hQ****[len=44]&quot;</pre>
+<p class="why">A high-entropy hardcoded value looks like a live credential anyone with the repo can read.</p>
+<span class="badge badge-cmd">commands only</span>
+<h4>Follow-up commands</h4>
+<pre class="commands">Move the value into an environment variable or secret manager
+Rotate the exposed credential with its provider; deleting the line does not un-leak it
+If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo.</pre>
+</article>
+<article class="card">
+<div class="card-head">
+<span class="rank">#5</span>
+<span class="pill sev-medium">medium</span>
+<h3>High-entropy hardcoded secret</h3>
+<span class="fid">FF-SEC-653016ec</span>
+</div>
+<div class="loc">.github/workflows/challenge79.yml:16</div>
+<pre class="evidence">      CHALLENGE_79_KEY: &quot;8fa2****[len=64]&quot;</pre>
+<p class="why">A high-entropy hardcoded value looks like a live credential anyone with the repo can read.</p>
+<span class="badge badge-cmd">commands only</span>
+<h4>Follow-up commands</h4>
+<pre class="commands">Move the value into an environment variable or secret manager
+Rotate the exposed credential with its provider; deleting the line does not un-leak it
+If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo.</pre>
+</article>
+<article class="card">
+<div class="card-head">
+<span class="rank">#6</span>
+<span class="pill sev-medium">medium</span>
+<h3>High-entropy hardcoded secret</h3>
+<span class="fid">FF-SEC-48de6bef</span>
+</div>
+<div class="loc">src/main/java/org/owasp/wrongsecrets/challenges/docker/Challenge38.java:20</div>
+<pre class="evidence">    final String key = &quot;QWER****[len=26]&quot;;</pre>
+<p class="why">A high-entropy hardcoded value looks like a live credential anyone with the repo can read.</p>
+<span class="badge badge-cmd">commands only</span>
+<h4>Follow-up commands</h4>
+<pre class="commands">Move the value into an environment variable or secret manager
+Rotate the exposed credential with its provider; deleting the line does not un-leak it
+If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo.</pre>
+</article>
+<article class="card">
+<div class="card-head">
+<span class="rank">#7</span>
+<span class="pill sev-medium">medium</span>
+<h3>High-entropy hardcoded secret</h3>
+<span class="fid">FF-SEC-0c0d6bac</span>
+</div>
+<div class="loc">src/main/java/org/owasp/wrongsecrets/challenges/docker/Challenge54.java:32</div>
+<pre class="evidence">    final String encryptedSecret = &quot;qQJh****[len=44]&quot;;</pre>
+<p class="why">A high-entropy hardcoded value looks like a live credential anyone with the repo can read.</p>
+<span class="badge badge-cmd">commands only</span>
+<h4>Follow-up commands</h4>
+<pre class="commands">Move the value into an environment variable or secret manager
+Rotate the exposed credential with its provider; deleting the line does not un-leak it
+If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo.</pre>
+</article>
+<article class="card">
+<div class="card-head">
+<span class="rank">#8</span>
+<span class="pill sev-medium">medium</span>
+<h3>High-entropy hardcoded secret</h3>
+<span class="fid">FF-SEC-99eefb6c</span>
+</div>
+<div class="loc">src/main/java/org/owasp/wrongsecrets/challenges/docker/Challenge79.java:30</div>
+<pre class="evidence">  static final String KEY = &quot;8fa2****[len=64]&quot;;</pre>
+<p class="why">A high-entropy hardcoded value looks like a live credential anyone with the repo can read.</p>
+<span class="badge badge-cmd">commands only</span>
+<h4>Follow-up commands</h4>
+<pre class="commands">Move the value into an environment variable or secret manager
+Rotate the exposed credential with its provider; deleting the line does not un-leak it
+If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo.</pre>
+</article>
+<article class="card">
+<div class="card-head">
+<span class="rank">#9</span>
+<span class="pill sev-medium">medium</span>
+<h3>High-entropy hardcoded secret</h3>
+<span class="fid">FF-SEC-6754da7b</span>
+</div>
+<div class="loc">src/main/java/org/owasp/wrongsecrets/challenges/docker/authchallenge/Challenge37.java:23</div>
+<pre class="evidence">  private static final String password = &quot;YjNC****[len=24]&quot;;</pre>
+<p class="why">A high-entropy hardcoded value looks like a live credential anyone with the repo can read.</p>
+<span class="badge badge-cmd">commands only</span>
+<h4>Follow-up commands</h4>
+<pre class="commands">Move the value into an environment variable or secret manager
+Rotate the exposed credential with its provider; deleting the line does not un-leak it
+If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo.</pre>
+</article>
+<article class="card">
+<div class="card-head">
+<span class="rank">#10</span>
+<span class="pill sev-medium">medium</span>
+<h3>High-entropy hardcoded secret</h3>
+<span class="fid">FF-SEC-43584b19</span>
+</div>
+<div class="loc">src/main/resources/executables/secrchallenge.json:3</div>
+<pre class="evidence">    &quot;secret&quot;:&quot;7Rwu****[len=44]&quot;</pre>
+<p class="why">A high-entropy hardcoded value looks like a live credential anyone with the repo can read.</p>
+<span class="badge badge-cmd">commands only</span>
+<h4>Follow-up commands</h4>
+<pre class="commands">Move the value into an environment variable or secret manager
+Rotate the exposed credential with its provider; deleting the line does not un-leak it
+If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo.</pre>
+</article>
+<p><strong>6 more findings</strong> in findings.json / findings.csv.</p>
+<h2>Suppressed findings</h2>
+<p class="muted">No suppressed findings.</p>
+<h2>Stale and expired suppressions</h2>
+<p class="muted">None.</p>
+<h2>Scan stats</h2>
+<ul>
+<li>Files scanned: 2191</li>
+<li>Duration: 1804 ms</li>
+<li>Partially scanned: none</li>
+<li>Skipped binary: icon.png, images/1password_logo.png, images/aws-white_48x29.png, images/clone-project-2.png, images/docker_logo.png, images/edit-config-7.1.png, images/fill-fields-7.4.png, images/final-output-8.png, images/fork-project-1.png, images/gitguardian_logo.jpeg, images/jetbrains_logo.png, images/lombok-processing-4.3.png, images/lombok-setup-4.2.png, images/modify-options-7.2.png, images/open-application-6.1.png, images/open-maven-5.1.png, images/open-project-3.1.png, images/open-settings-4.1.png, images/open-settings-4.4.png, images/reload-maven-5.2.png, images/run-application-6.2.png, images/screenshot.png, images/select-options-7.3.png, images/wait-3.2.png, src/main/resources/challenges/challenge-70/claude-skill/incident-reporter.skill, src/main/resources/executables/challenge53, src/main/resources/executables/wrongsecrets-advanced-c, src/main/resources/executables/wrongsecrets-advanced-c-arm, src/main/resources/executables/wrongsecrets-advanced-c-arm-stripped, src/main/resources/executables/wrongsecrets-advanced-c-linux, src/main/resources/executables/wrongsecrets-advanced-c-linux-arm, src/main/resources/executables/wrongsecrets-advanced-c-linux-arm-stripped, src/main/resources/executables/wrongsecrets-advanced-c-linux-musl, src/main/resources/executables/wrongsecrets-advanced-c-linux-musl-arm, src/main/resources/executables/wrongsecrets-advanced-c-linux-musl-arm-stripped, src/main/resources/executables/wrongsecrets-advanced-c-linux-musl-stripped, src/main/resources/executables/wrongsecrets-advanced-c-linux-stripped, src/main/resources/executables/wrongsecrets-advanced-c-stripped, src/main/resources/executables/wrongsecrets-advanced-c-windows-stripped.exe, src/main/resources/executables/wrongsecrets-advanced-c-windows.exe, src/main/resources/executables/wrongsecrets-c, src/main/resources/executables/wrongsecrets-c-arm, src/main/resources/executables/wrongsecrets-c-linux, src/main/resources/executables/wrongsecrets-c-linux-arm, src/main/resources/executables/wrongsecrets-c-linux-musl, src/main/resources/executables/wrongsecrets-c-linux-musl-arm, src/main/resources/executables/wrongsecrets-c-windows.exe, src/main/resources/executables/wrongsecrets-challenge52-c, src/main/resources/executables/wrongsecrets-challenge52-c-arm, src/main/resources/executables/wrongsecrets-challenge52-c-linux, src/main/resources/executables/wrongsecrets-challenge52-c-linux-arm, src/main/resources/executables/wrongsecrets-challenge52-c-linux-musl, src/main/resources/executables/wrongsecrets-challenge52-c-linux-musl-arm copy.exe, src/main/resources/executables/wrongsecrets-challenge52-c-linux-musl-arm.exe, src/main/resources/executables/wrongsecrets-challenge52-c-windows copy.exe, src/main/resources/executables/wrongsecrets-challenge52-c-windows.exe, src/main/resources/executables/wrongsecrets-challenge53-c, src/main/resources/executables/wrongsecrets-challenge53-c-arm, src/main/resources/executables/wrongsecrets-challenge53-c-linux, src/main/resources/executables/wrongsecrets-challenge53-c-linux-arm, src/main/resources/executables/wrongsecrets-challenge53-c-linux-musl, src/main/resources/executables/wrongsecrets-challenge53-c-linux-musl-arm.exe, src/main/resources/executables/wrongsecrets-challenge53-c-windows.exe, src/main/resources/executables/wrongsecrets-cplus, src/main/resources/executables/wrongsecrets-cplus-arm, src/main/resources/executables/wrongsecrets-cplus-linux, src/main/resources/executables/wrongsecrets-cplus-linux-arm, src/main/resources/executables/wrongsecrets-cplus-linux-musl, src/main/resources/executables/wrongsecrets-cplus-linux-musl-arm, src/main/resources/executables/wrongsecrets-cplus-windows.exe, src/main/resources/executables/wrongsecrets-golang, src/main/resources/executables/wrongsecrets-golang-arm, src/main/resources/executables/wrongsecrets-golang-linux, src/main/resources/executables/wrongsecrets-golang-linux-arm, src/main/resources/executables/wrongsecrets-golang-windows.exe, src/main/resources/executables/wrongsecrets-java-ctf.jar, src/main/resources/executables/wrongsecrets-java-obfuscated-ctf.jar, src/main/resources/executables/wrongsecrets-java-obfuscated.jar, src/main/resources/executables/wrongsecrets-java.jar, src/main/resources/executables/wrongsecrets-rust, src/main/resources/executables/wrongsecrets-rust-arm, src/main/resources/executables/wrongsecrets-rust-linux, src/main/resources/executables/wrongsecrets-rust-linux-arm, src/main/resources/executables/wrongsecrets-rust-linux-musl, src/main/resources/executables/wrongsecrets-rust-linux-musl-arm, src/main/resources/executables/wrongsecrets-rust-windows.exe, src/main/resources/executables/wrongsecrets-swift, src/main/resources/executables/wrongsecrets-swift-arm, src/main/resources/executables/wrongsecrets-swift-arm-ctf, src/main/resources/executables/wrongsecrets-swift-ctf, src/main/resources/executables/wrongsecrets-swift-linux, src/main/resources/executables/wrongsecrets-swift-linux-arm, src/main/resources/executables/wrongsecrets-swift-linux-arm-ctf, src/main/resources/executables/wrongsecrets-swift-linux-ctf, src/main/resources/static/android-chrome-192x192.png, src/main/resources/static/android-chrome-384x384.png, src/main/resources/static/apple-touch-icon.png, src/main/resources/static/favicon-162x162.png, src/main/resources/static/favicon-16x16.png, src/main/resources/static/favicon-32x32.png, src/main/resources/static/favicon.ico, src/main/resources/static/favicon.png, src/main/resources/static/mstile-150x150.png, src/main/resources/static/img/og-image.png, src/test/resources/alibabacreds.kdbx</li>
+<li>Skipped large: src/main/resources/executables/wrongsecrets-swift-linux-musl, src/main/resources/executables/wrongsecrets-swift-linux-musl-arm, src/main/resources/executables/wrongsecrets-swift-linux-musl-arm-ctf, src/main/resources/executables/wrongsecrets-swift-linux-musl-ctf</li>
+<li>Skipped symlink: none</li>
+<li>Read errors: none</li>
+<li>Detector errors: none</li>
+</ul>
+<h2>What this scanner does not check</h2>
+<ul>
+<li>git history (only the current working tree is scanned)</li>
+<li>files larger than 20 MB (only files up to 2 MB get a full scan)</li>
+<li>secrets that are split, concatenated, encoded, or otherwise obfuscated</li>
+<li>token formats beyond AWS, GitHub, Slack and Stripe</li>
+<li>cloud providers other than AWS</li>
+<li>infrastructure as code (Terraform, CloudFormation)</li>
+<li>secrets inside container images</li>
+<li>transitive dependency vulnerabilities</li>
+<li>IAM policies attached to users or roles (only the account export fields modelled here)</li>
+<li>pyproject.toml/Poetry dependency pins</li>
+<li>Yarn/pnpm lock drift</li>
+<li>live verification of keys (the scanner works offline and treats every hit as live)</li>
+</ul>
+<p class="muted">Suppression entries: ignore.yml. Export diffs are desired-state snapshots; run the AWS CLI commands to change the live account.</p>
+</main></body></html>

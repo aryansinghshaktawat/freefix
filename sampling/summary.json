@@ -1,0 +1,77 @@
+{
+  "scanned_at": "2026-12-16T00:00:00Z",
+  "repos": [
+    {
+      "name": "NodeGoat",
+      "url": "https://github.com/OWASP/NodeGoat",
+      "commit": "c5cb68a7084e4ae7dcc60e6a98768720a81841e8",
+      "files_scanned": 89,
+      "skipped_large": [],
+      "summary": {
+        "active": 2,
+        "suppressed": 0,
+        "by_severity": {
+          "critical": 0,
+          "high": 1,
+          "medium": 0,
+          "low": 1
+        }
+      },
+      "by_rule": {
+        "DEP-NPM-UNPINNED": 1,
+        "SEC-PEM": 1
+      },
+      "output_dir": "sampling/NodeGoat"
+    },
+    {
+      "name": "DVWA",
+      "url": "https://github.com/diginja/DVWA",
+      "commit": "5c41a21910ff71d9aabfa356193c2fb9af035661",
+      "files_scanned": 240,
+      "skipped_large": [],
+      "summary": {
+        "active": 1,
+        "suppressed": 0,
+        "by_severity": {
+          "critical": 0,
+          "high": 1,
+          "medium": 0,
+          "low": 0
+        }
+      },
+      "by_rule": {
+        "CRED-ENV-COMMITTED": 1
+      },
+      "output_dir": "sampling/DVWA"
+    },
+    {
+      "name": "wrongsecrets",
+      "url": "https://github.com/OWASP/wrongsecrets",
+      "commit": "1ed2dafab7884eb51f32417470b13d131b075ba3",
+      "files_scanned": 2191,
+      "skipped_large": [
+        "src/main/resources/executables/wrongsecrets-swift-linux-musl",
+        "src/main/resources/executables/wrongsecrets-swift-linux-musl-arm",
+        "src/main/resources/executables/wrongsecrets-swift-linux-musl-arm-ctf",
+        "src/main/resources/executables/wrongsecrets-swift-linux-musl-ctf"
+      ],
+      "summary": {
+        "active": 16,
+        "suppressed": 0,
+        "by_severity": {
+          "critical": 0,
+          "high": 2,
+          "medium": 9,
+          "low": 5
+        }
+      },
+      "by_rule": {
+        "DEP-NPM-NOLOCK": 1,
+        "DEP-NPM-UNPINNED": 4,
+        "SEC-ENTROPY": 9,
+        "SEC-PEM": 2
+      },
+      "output_dir": "sampling/wrongsecrets"
+    }
+  ]
+}

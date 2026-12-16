@@ -33,14 +33,20 @@ other text. A high-entropy value is reported only when its key name looks
 sensitive (`secret`, `token`, `password`, `passwd`, `pwd`, `api key`, `access
 key`, `private key`, `credential`, `auth`, or a `key` word), and keys
 describing public keys, fingerprints, checksums, digests, hashes or revisions
-are excluded.
+are excluded. Stored password hashes (`$2a$`, `$2b$`, `$2y$`, `$argon2id$`
+and similar modular-crypt prefixes) are excluded as well: they are hashes,
+not live plaintext credentials. Blind spot: a weak password hash can still
+be cracked offline, so a committed hash is worth rotating anyway.
 
 **P5. Files never secret-scanned.**
 Lockfiles with integrity hashes (`package-lock.json`, `yarn.lock`,
 `pnpm-lock.yaml`, `npm-shrinkwrap.json`, `poetry.lock`, `Pipfile.lock`,
 `pdm.lock`, `uv.lock`, `Cargo.lock`, `composer.lock`, `Gemfile.lock`,
 `go.sum` and `*.lock`), `*.min.js`, `*.min.css`, source maps and SVGs are
-never secret-scanned, as are env templates from P3.
+never secret-scanned, as are env templates from P3. A PEM header is only
+reported when a matching END line and at least one non-empty key-material
+line sit between them, so code that strips or builds the armour strings is
+not reported as a committed private key.
 
 **P6. Which files count as production for the debug detector.**
 For Python debug flags, anything is production unless its path has a

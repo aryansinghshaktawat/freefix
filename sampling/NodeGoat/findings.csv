@@ -1,0 +1,87 @@
+rank,id,severity,score,exposure,ease,detector,rule,title,path,line,field,evidence,why,fix_kind,fix_applies,apply_hint,diff,commands,suppressed,suppression_reason,suppression_owner
+1,FF-SEC-bee56583,high,16,8,2,hardcoded_secrets,SEC-PEM,Private key committed to the repository,artifacts/cert/server.key,1,,"'-----BEGIN RSA PRIVATE KEY-----
+[13 lines of key material masked]",Anyone with read access to this repo or its history can impersonate the service with this private key.,commands,false,,,"Move the private key into a secrets manager or environment variable && Revoke the key pair and issue a replacement && If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo.",false,,
+2,FF-DEP-8779d672,low,6,2,3,unpinned_deps,DEP-NPM-UNPINNED,Unpinned npm dependencies,package.json,9,,"""body-parser"": ""^1.15.1"", (+30 more: consolidate@^0.14.1, csurf@^1.8.3, dont-sniff-mimetype@^1.0.0, express@^4.13.4, express-session@^1.13.0, forever@^2.0.0, helmet@^2.0.0, mongodb@^2.1.18, serve-favicon@^2.3.0, swig@^1.4.2, underscore@^1.8.3, async@^2.0.0-rc.4, cross-env@^7.0.2, cypress@^3.3.1, grunt@^1.0.3, grunt-cli@^1.2.0, grunt-concurrent@^2.3.0, grunt-contrib-jshint@^3.0.0, grunt-contrib-watch@^1.0.0, grunt-env@latest, grunt-if@https://github.com/binarymist/grunt-if/tarball/master, grunt-jsbeautifier@^0.2.12, grunt-mocha-test@^0.12.7, grunt-npm-install@^0.3.0, grunt-retire@^0.3.12, mocha@^2.4.5, nodemon@^1.19.1, selenium-webdriver@^2.53.2, should@^8.3.1, zaproxy@^0.2.0)","An unpinned dependency means the next install can pull a different, possibly compromised, version without anyone reviewing it.",diff,true,,"diff --git a/package.json b/package.json
+--- a/package.json
++++ b/package.json
+@@ -6,21 +6,21 @@
+   ""main"": ""server.js"",
+   ""dependencies"": {
+     ""bcrypt-nodejs"": ""0.0.3"",
+-    ""body-parser"": ""^1.15.1"",
+-    ""consolidate"": ""^0.14.1"",
+-    ""csurf"": ""^1.8.3"",
+-    ""dont-sniff-mimetype"": ""^1.0.0"",
+-    ""express"": ""^4.13.4"",
+-    ""express-session"": ""^1.13.0"",
+-    ""forever"": ""^2.0.0"",
+-    ""helmet"": ""^2.0.0"",
++    ""body-parser"": ""1.18.3"",
++    ""consolidate"": ""0.14.5"",
++    ""csurf"": ""1.9.0"",
++    ""dont-sniff-mimetype"": ""1.0.0"",
++    ""express"": ""4.16.4"",
++    ""express-session"": ""1.15.6"",
++    ""forever"": ""2.0.0"",
++    ""helmet"": ""2.3.0"",
+     ""marked"": ""0.3.5"",
+-    ""mongodb"": ""^2.1.18"",
++    ""mongodb"": ""2.2.36"",
+     ""needle"": ""2.2.4"",
+     ""node-esapi"": ""0.0.1"",
+-    ""serve-favicon"": ""^2.3.0"",
+-    ""swig"": ""^1.4.2"",
+-    ""underscore"": ""^1.8.3""
++    ""serve-favicon"": ""2.5.0"",
++    ""swig"": ""1.4.2"",
++    ""underscore"": ""1.9.1""
+   },
+   ""comments"": {
+     ""//"": ""a9 insecure components""
+@@ -39,26 +39,26 @@
+     ""cy:verify"": ""cypress verify""
+   },
+   ""devDependencies"": {
+-    ""async"": ""^2.0.0-rc.4"",
+-    ""cross-env"": ""^7.0.2"",
+-    ""cypress"": ""^3.3.1"",
+-    ""grunt"": ""^1.0.3"",
+-    ""grunt-cli"": ""^1.2.0"",
+-    ""grunt-concurrent"": ""^2.3.0"",
+-    ""grunt-contrib-jshint"": ""^3.0.0"",
+-    ""grunt-contrib-watch"": ""^1.0.0"",
+-    ""grunt-env"": ""latest"",
+-    ""grunt-if"": ""https://github.com/binarymist/grunt-if/tarball/master"",
+-    ""grunt-jsbeautifier"": ""^0.2.12"",
+-    ""grunt-mocha-test"": ""^0.12.7"",
+-    ""grunt-npm-install"": ""^0.3.0"",
+-    ""grunt-retire"": ""^0.3.12"",
++    ""async"": ""2.6.1"",
++    ""cross-env"": ""7.0.2"",
++    ""cypress"": ""3.3.1"",
++    ""grunt"": ""1.0.3"",
++    ""grunt-cli"": ""1.3.2"",
++    ""grunt-concurrent"": ""2.3.1"",
++    ""grunt-contrib-jshint"": ""3.2.0"",
++    ""grunt-contrib-watch"": ""1.1.0"",
++    ""grunt-env"": ""1.0.1"",
++    ""grunt-if"": ""0.2.0"",
++    ""grunt-jsbeautifier"": ""0.2.13"",
++    ""grunt-mocha-test"": ""0.12.7"",
++    ""grunt-npm-install"": ""0.3.1"",
++    ""grunt-retire"": ""0.3.12"",
+     ""jshint"": ""2.12.0"",
+-    ""mocha"": ""^2.4.5"",
+-    ""nodemon"": ""^1.19.1"",
+-    ""selenium-webdriver"": ""^2.53.2"",
+-    ""should"": ""^8.3.1"",
+-    ""zaproxy"": ""^0.2.0""
++    ""mocha"": ""2.5.3"",
++    ""nodemon"": ""1.19.1"",
++    ""selenium-webdriver"": ""2.53.3"",
++    ""should"": ""8.4.0"",
++    ""zaproxy"": ""0.2.0""
+   },
+   ""repository"": ""https://github.com/OWASP/NodejsGoat"",
+   ""license"": ""Apache 2.0""
+",,false,,

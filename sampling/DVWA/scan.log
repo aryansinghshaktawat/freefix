@@ -1,0 +1,10 @@
+freefix scan complete: repo=DVWA
+Active findings: 1 (critical: 0, high: 1, medium: 0, low: 0)
+Suppressed: 0 | stale suppressions: 0 | expired suppressions: 0
+Top findings:
+  1. [high] Committed credentials in compose.yml (FF-CRED-9cb55aeb) [compose.yml:38]
+Outputs:
+  ../sampling/DVWA/findings.json
+  ../sampling/DVWA/findings.csv
+  ../sampling/DVWA/report.html
+  ../sampling/DVWA/fixes.patch

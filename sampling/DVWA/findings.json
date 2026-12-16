@@ -1,0 +1,92 @@
+{
+  "tool": {
+    "name": "freefix",
+    "version": "0.1.0"
+  },
+  "scanned_at": "2026-12-16T00:00:00Z",
+  "inputs": {
+    "repo": "DVWA",
+    "account_export": null,
+    "ignore_file": null
+  },
+  "ordering_rule": "score = exposure (16/8/4/2/1) × ease (3/2/1); ties: severity, detector, path, line",
+  "summary": {
+    "active": 1,
+    "suppressed": 0,
+    "by_severity": {
+      "critical": 0,
+      "high": 1,
+      "medium": 0,
+      "low": 0
+    }
+  },
+  "stats": {
+    "files_scanned": 240,
+    "partially_scanned": [],
+    "skipped_binary": [
+      "favicon.ico",
+      "database/sqli.db",
+      "database/sqli.db.dist",
+      "docs/DVWA_v1.3.pdf",
+      "docs/graphics/docker/detail.png",
+      "docs/graphics/docker/overview.png",
+      "dvwa/images/dollar.png",
+      "dvwa/images/lock.png",
+      "dvwa/images/login_logo.png",
+      "dvwa/images/logo.png",
+      "dvwa/images/spanner.png",
+      "dvwa/images/theme-light-dark.png",
+      "dvwa/images/warning.png",
+      "hackable/uploads/dvwa_email.png",
+      "hackable/users/1337.jpg",
+      "hackable/users/admin.jpg",
+      "hackable/users/gordonb.jpg",
+      "hackable/users/pablo.jpg",
+      "hackable/users/smithy.jpg"
+    ],
+    "skipped_large": [],
+    "skipped_symlink": [],
+    "read_errors": [],
+    "detector_errors": {},
+    "duration_ms": 379
+  },
+  "findings": [
+    {
+      "id": "FF-CRED-9cb55aeb",
+      "detector": "committed_creds",
+      "rule": "CRED-ENV-COMMITTED",
+      "title": "Committed credentials in compose.yml",
+      "severity": "high",
+      "exposure": 8,
+      "ease": 2,
+      "score": 16,
+      "rank": 1,
+      "location": {
+        "kind": "file",
+        "path": "compose.yml",
+        "line": 38,
+        "field": null
+      },
+      "evidence": "      - MYSQL_PASSWORD=****[len=8]",
+      "why": "Credentials in a committed .env are readable by everyone with the repo, forever (git history).",
+      "fix": {
+        "kind": "diff+commands",
+        "diff": "diff --git a/.gitignore b/.gitignore\n--- a/.gitignore\n+++ b/.gitignore\n@@ -17,3 +17,4 @@\n hackable/uploads/*\n .DS_Store\n .DS_Store\n+compose.yml\n",
+        "applies": true,
+        "apply_root": "repo",
+        "apply_hint": null,
+        "commands": [
+          "git rm --cached compose.yml",
+          "Rotate: MYSQL_PASSWORD",
+          "If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo."
+        ],
+        "note": null
+      },
+      "also_matched": [],
+      "suppression": null
+    }
+  ],
+  "suppressed": [],
+  "stale_suppressions": [],
+  "expired_suppressions": []
+}

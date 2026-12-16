@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>freefix report — NodeGoat</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px; background: #f4f6f8; color: #17212b;
+       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+       line-height: 1.45; }
+main { max-width: 1050px; margin: 0 auto; }
+h1 { margin: 0 0 4px 0; font-size: 28px; }
+h2 { margin: 28px 0 10px; font-size: 19px; }
+h3 { margin: 0; font-size: 17px; }
+h4 { margin: 10px 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: #55606d; }
+.sub { color: #55606d; margin: 0 0 12px; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+.pill { display: inline-block; border-radius: 999px; padding: 4px 11px; font-size: 13px; font-weight: 600; color: #fff; }
+.sev-critical { background: #b42318; }
+.sev-high { background: #d97706; }
+.sev-medium { background: #6d28d9; }
+.sev-low { background: #0369a1; }
+.note-box { background: #e8eff7; border-left: 4px solid #356fa8; padding: 10px 14px; margin: 14px 0; border-radius: 4px; }
+.clean { background: #e7f6ec; border: 1px solid #48a868; color: #14532d; padding: 18px; border-radius: 8px; font-size: 18px; font-weight: 600; margin: 18px 0; }
+.card { background: #fff; border: 1px solid #d8dee6; border-radius: 8px; padding: 16px 18px; margin: 14px 0; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+.card-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.rank { background: #17212b; color: #fff; border-radius: 5px; padding: 2px 8px; font-weight: 700; font-size: 13px; }
+.fid { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; color: #55606d; }
+.loc { color: #44515f; font-size: 13px; margin: 4px 0 8px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+pre { background: #0f1720; color: #e6edf3; padding: 10px 12px; border-radius: 6px; overflow-x: auto; font-size: 12px; line-height: 1.45; white-space: pre; margin: 8px 0; }
+pre.evidence { background: #18222d; }
+pre.diff span { display: block; white-space: pre; }
+pre.diff .add { color: #7ee787; }
+pre.diff .del { color: #ffa198; }
+pre.diff .hunk { color: #79c0ff; }
+pre.diff .meta { color: #c9d1d9; font-weight: 600; }
+pre.commands { background: #17212b; }
+.why { margin: 8px 0; }
+.badge { display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; margin: 4px 0; }
+.badge-ok { background: #e7f6ec; color: #14532d; border: 1px solid #48a868; }
+.badge-warn { background: #fff4e5; color: #7a3e00; border: 1px solid #d97706; }
+.badge-cmd { background: #eef2f6; color: #334155; border: 1px solid #94a3b8; }
+.muted { color: #55606d; font-size: 13px; }
+table { border-collapse: collapse; width: 100%; background: #fff; }
+th, td { border: 1px solid #d8dee6; padding: 7px 9px; text-align: left; vertical-align: top; font-size: 13px; }
+th { background: #e9eef4; }
+ul { margin: 8px 0; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+</style>
+</head>
+<body><main>
+<h1>freefix report</h1>
+<p class="sub">Repository: <strong>NodeGoat</strong> &middot; scanned 2026-12-16T00:00:00Z</p>
+<div class="pills">
+<span class="pill sev-critical">critical: 0</span>
+<span class="pill sev-high">high: 1</span>
+<span class="pill sev-medium">medium: 0</span>
+<span class="pill sev-low">low: 1</span>
+<span class="pill" style="background:#475569">suppressed: 0</span>
+</div>
+<div class="pills fix-status">
+<span class="badge badge-ok">1 apply with git apply</span>
+<span class="badge badge-warn">0 masked diffs (use freefix patch --reveal)</span>
+<span class="badge badge-cmd">1 commands only</span>
+</div>
+<h2>How this list is ordered</h2>
+<div class="note-box">score = exposure (16/8/4/2/1) × ease (3/2/1); ties: severity, detector, path, line</div>
+<h2>Findings</h2>
+<article class="card">
+<div class="card-head">
+<span class="rank">#1</span>
+<span class="pill sev-high">high</span>
+<h3>Private key committed to the repository</h3>
+<span class="fid">FF-SEC-bee56583</span>
+</div>
+<div class="loc">artifacts/cert/server.key:1</div>
+<pre class="evidence">-----BEGIN RSA PRIVATE KEY-----
+[13 lines of key material masked]</pre>
+<p class="why">Anyone with read access to this repo or its history can impersonate the service with this private key.</p>
+<span class="badge badge-cmd">commands only</span>
+<h4>Follow-up commands</h4>
+<pre class="commands">Move the private key into a secrets manager or environment variable
+Revoke the key pair and issue a replacement
+If this repo was ever pushed or shared, the value is in git history; rotate first, then optionally rewrite history with git filter-repo.</pre>
+</article>
+<article class="card">
+<div class="card-head">
+<span class="rank">#2</span>
+<span class="pill sev-low">low</span>
+<h3>Unpinned npm dependencies</h3>
+<span class="fid">FF-DEP-8779d672</span>
+</div>
+<div class="loc">package.json:9</div>
+<pre class="evidence">&quot;body-parser&quot;: &quot;^1.15.1&quot;, (+30 more: consolidate@^0.14.1, csurf@^1.8.3, dont-sniff-mimetype@^1.0.0, express@^4.13.4, express-session@^1.13.0, forever@^2.0.0, helmet@^2.0.0, mongodb@^2.1.18, serve-favicon@^2.3.0, swig@^1.4.2, underscore@^1.8.3, async@^2.0.0-rc.4, cross-env@^7.0.2, cypress@^3.3.1, grunt@^1.0.3, grunt-cli@^1.2.0, grunt-concurrent@^2.3.0, grunt-contrib-jshint@^3.0.0, grunt-contrib-watch@^1.0.0, grunt-env@latest, grunt-if@https://github.com/binarymist/grunt-if/tarball/master, grunt-jsbeautifier@^0.2.12, grunt-mocha-test@^0.12.7, grunt-npm-install@^0.3.0, grunt-retire@^0.3.12, mocha@^2.4.5, nodemon@^1.19.1, selenium-webdriver@^2.53.2, should@^8.3.1, zaproxy@^0.2.0)</pre>
+<p class="why">An unpinned dependency means the next install can pull a different, possibly compromised, version without anyone reviewing it.</p>
+<h4>Diff</h4>
+<pre class="diff"><span class="meta">diff --git a/package.json b/package.json</span><span class="meta">--- a/package.json</span><span class="meta">+++ b/package.json</span><span class="hunk">@@ -6,21 +6,21 @@</span><span class="">   &quot;main&quot;: &quot;server.js&quot;,</span><span class="">   &quot;dependencies&quot;: {</span><span class="">     &quot;bcrypt-nodejs&quot;: &quot;0.0.3&quot;,</span><span class="del">-    &quot;body-parser&quot;: &quot;^1.15.1&quot;,</span><span class="del">-    &quot;consolidate&quot;: &quot;^0.14.1&quot;,</span><span class="del">-    &quot;csurf&quot;: &quot;^1.8.3&quot;,</span><span class="del">-    &quot;dont-sniff-mimetype&quot;: &quot;^1.0.0&quot;,</span><span class="del">-    &quot;express&quot;: &quot;^4.13.4&quot;,</span><span class="del">-    &quot;express-session&quot;: &quot;^1.13.0&quot;,</span><span class="del">-    &quot;forever&quot;: &quot;^2.0.0&quot;,</span><span class="del">-    &quot;helmet&quot;: &quot;^2.0.0&quot;,</span><span class="add">+    &quot;body-parser&quot;: &quot;1.18.3&quot;,</span><span class="add">+    &quot;consolidate&quot;: &quot;0.14.5&quot;,</span><span class="add">+    &quot;csurf&quot;: &quot;1.9.0&quot;,</span><span class="add">+    &quot;dont-sniff-mimetype&quot;: &quot;1.0.0&quot;,</span><span class="add">+    &quot;express&quot;: &quot;4.16.4&quot;,</span><span class="add">+    &quot;express-session&quot;: &quot;1.15.6&quot;,</span><span class="add">+    &quot;forever&quot;: &quot;2.0.0&quot;,</span><span class="add">+    &quot;helmet&quot;: &quot;2.3.0&quot;,</span><span class="">     &quot;marked&quot;: &quot;0.3.5&quot;,</span><span class="del">-    &quot;mongodb&quot;: &quot;^2.1.18&quot;,</span><span class="add">+    &quot;mongodb&quot;: &quot;2.2.36&quot;,</span><span class="">     &quot;needle&quot;: &quot;2.2.4&quot;,</span><span class="">     &quot;node-esapi&quot;: &quot;0.0.1&quot;,</span><span class="del">-    &quot;serve-favicon&quot;: &quot;^2.3.0&quot;,</span><span class="del">-    &quot;swig&quot;: &quot;^1.4.2&quot;,</span><span class="del">-    &quot;underscore&quot;: &quot;^1.8.3&quot;</span><span class="add">+    &quot;serve-favicon&quot;: &quot;2.5.0&quot;,</span><span class="add">+    &quot;swig&quot;: &quot;1.4.2&quot;,</span><span class="add">+    &quot;underscore&quot;: &quot;1.9.1&quot;</span><span class="">   },</span><span class="">   &quot;comments&quot;: {</span><span class="">     &quot;//&quot;: &quot;a9 insecure components&quot;</span><span class="hunk">@@ -39,26 +39,26 @@</span><span class="">     &quot;cy:verify&quot;: &quot;cypress verify&quot;</span><span class="">   },</span><span class="">   &quot;devDependencies&quot;: {</span><span class="del">-    &quot;async&quot;: &quot;^2.0.0-rc.4&quot;,</span><span class="del">-    &quot;cross-env&quot;: &quot;^7.0.2&quot;,</span><span class="del">-    &quot;cypress&quot;: &quot;^3.3.1&quot;,</span><span class="del">-    &quot;grunt&quot;: &quot;^1.0.3&quot;,</span><span class="del">-    &quot;grunt-cli&quot;: &quot;^1.2.0&quot;,</span><span class="del">-    &quot;grunt-concurrent&quot;: &quot;^2.3.0&quot;,</span><span class="del">-    &quot;grunt-contrib-jshint&quot;: &quot;^3.0.0&quot;,</span><span class="del">-    &quot;grunt-contrib-watch&quot;: &quot;^1.0.0&quot;,</span><span class="del">-    &quot;grunt-env&quot;: &quot;latest&quot;,</span><span class="del">-    &quot;grunt-if&quot;: &quot;https://github.com/binarymist/grunt-if/tarball/master&quot;,</span><span class="del">-    &quot;grunt-jsbeautifier&quot;: &quot;^0.2.12&quot;,</span><span class="del">-    &quot;grunt-mocha-test&quot;: &quot;^0.12.7&quot;,</span><span class="del">-    &quot;grunt-npm-install&quot;: &quot;^0.3.0&quot;,</span><span class="del">-    &quot;grunt-retire&quot;: &quot;^0.3.12&quot;,</span><span class="add">+    &quot;async&quot;: &quot;2.6.1&quot;,</span><span class="add">+    &quot;cross-env&quot;: &quot;7.0.2&quot;,</span><span class="add">+    &quot;cypress&quot;: &quot;3.3.1&quot;,</span><span class="add">+    &quot;grunt&quot;: &quot;1.0.3&quot;,</span><span class="add">+    &quot;grunt-cli&quot;: &quot;1.3.2&quot;,</span><span class="add">+    &quot;grunt-concurrent&quot;: &quot;2.3.1&quot;,</span><span class="add">+    &quot;grunt-contrib-jshint&quot;: &quot;3.2.0&quot;,</span><span class="add">+    &quot;grunt-contrib-watch&quot;: &quot;1.1.0&quot;,</span><span class="add">+    &quot;grunt-env&quot;: &quot;1.0.1&quot;,</span><span class="add">+    &quot;grunt-if&quot;: &quot;0.2.0&quot;,</span><span class="add">+    &quot;grunt-jsbeautifier&quot;: &quot;0.2.13&quot;,</span><span class="add">+    &quot;grunt-mocha-test&quot;: &quot;0.12.7&quot;,</span><span class="add">+    &quot;grunt-npm-install&quot;: &quot;0.3.1&quot;,</span><span class="add">+    &quot;grunt-retire&quot;: &quot;0.3.12&quot;,</span><span class="">     &quot;jshint&quot;: &quot;2.12.0&quot;,</span><span class="del">-    &quot;mocha&quot;: &quot;^2.4.5&quot;,</span><span class="del">-    &quot;nodemon&quot;: &quot;^1.19.1&quot;,</span><span class="del">-    &quot;selenium-webdriver&quot;: &quot;^2.53.2&quot;,</span><span class="del">-    &quot;should&quot;: &quot;^8.3.1&quot;,</span><span class="del">-    &quot;zaproxy&quot;: &quot;^0.2.0&quot;</span><span class="add">+    &quot;mocha&quot;: &quot;2.5.3&quot;,</span><span class="add">+    &quot;nodemon&quot;: &quot;1.19.1&quot;,</span><span class="add">+    &quot;selenium-webdriver&quot;: &quot;2.53.3&quot;,</span><span class="add">+    &quot;should&quot;: &quot;8.4.0&quot;,</span><span class="add">+    &quot;zaproxy&quot;: &quot;0.2.0&quot;</span><span class="">   },</span><span class="">   &quot;repository&quot;: &quot;https://github.com/OWASP/NodejsGoat&quot;,</span><span class="">   &quot;license&quot;: &quot;Apache 2.0&quot;</span></pre>
+<span class="badge badge-ok">applies with git apply</span>
+</article>
+<p>All 2 active findings are shown above; the full machine-readable list is in findings.json / findings.csv.</p>
+<h2>Suppressed findings</h2>
+<p class="muted">No suppressed findings.</p>
+<h2>Stale and expired suppressions</h2>
+<p class="muted">None.</p>
+<h2>Scan stats</h2>
+<ul>
+<li>Files scanned: 89</li>
+<li>Duration: 276 ms</li>
+<li>Partially scanned: none</li>
+<li>Skipped binary: app/assets/favicon.ico, app/assets/images/nodegoat_logo.png, app/assets/images/owasplogo.png</li>
+<li>Skipped large: none</li>
+<li>Skipped symlink: none</li>
+<li>Read errors: none</li>
+<li>Detector errors: none</li>
+</ul>
+<h2>What this scanner does not check</h2>
+<ul>
+<li>git history (only the current working tree is scanned)</li>
+<li>files larger than 20 MB (only files up to 2 MB get a full scan)</li>
+<li>secrets that are split, concatenated, encoded, or otherwise obfuscated</li>
+<li>token formats beyond AWS, GitHub, Slack and Stripe</li>
+<li>cloud providers other than AWS</li>
+<li>infrastructure as code (Terraform, CloudFormation)</li>
+<li>secrets inside container images</li>
+<li>transitive dependency vulnerabilities</li>
+<li>IAM policies attached to users or roles (only the account export fields modelled here)</li>
+<li>pyproject.toml/Poetry dependency pins</li>
+<li>Yarn/pnpm lock drift</li>
+<li>live verification of keys (the scanner works offline and treats every hit as live)</li>
+</ul>
+<p class="muted">Suppression entries: ignore.yml. Export diffs are desired-state snapshots; run the AWS CLI commands to change the live account.</p>
+</main></body></html>
