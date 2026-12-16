@@ -1,0 +1,47 @@
+rank,id,severity,score,exposure,ease,detector,rule,title,path,line,field,evidence,why,fix_kind,fix_applies,apply_hint,diff,commands,suppressed,suppression_reason,suppression_owner
+1,FF-DEP-79cf55f4,low,6,2,3,unpinned_deps,DEP-NPM-UNPINNED,Unpinned npm dependencies,package.json,16,,"""bcrypt"": ""^1.0.3"", (+15 more: csurf@^1.9.0, ejs@^2.5.7, express@^4.16.2, express-fileupload@^0.4.0, express-session@^1.15.6, flash@^1.1.0, libxmljs@^0.19.1, md5@^2.2.1, morgan@^1.9.0, mysql2@^1.4.2, passport@^0.4.0, passport-local@^1.0.0, sequelize@^4.13.10, winston@^3.0.0, x-xss-protection@^1.1.0)","An unpinned dependency means the next install can pull a different, possibly compromised, version without anyone reviewing it.",diff,true,,"diff --git a/package.json b/package.json
+--- a/package.json
++++ b/package.json
+@@ -13,24 +13,24 @@
+   ""author"": ""sns"",
+   ""license"": ""MIT"",
+   ""dependencies"": {
+-    ""bcrypt"": ""^1.0.3"",
+-    ""csurf"": ""^1.9.0"",
+-    ""ejs"": ""^2.5.7"",
+-    ""express"": ""^4.16.2"",
+-    ""express-fileupload"": ""^0.4.0"",
++    ""bcrypt"": ""1.0.3"",
++    ""csurf"": ""1.9.0"",
++    ""ejs"": ""2.5.7"",
++    ""express"": ""4.16.2"",
++    ""express-fileupload"": ""0.4.0"",
+     ""express-flash"": ""0.0.2"",
+-    ""express-session"": ""^1.15.6"",
+-    ""flash"": ""^1.1.0"",
+-    ""libxmljs"": ""^0.19.1"",
++    ""express-session"": ""1.15.6"",
++    ""flash"": ""1.1.0"",
++    ""libxmljs"": ""0.19.1"",
+     ""mathjs"": ""3.10.1"",
+-    ""md5"": ""^2.2.1"",
+-    ""morgan"": ""^1.9.0"",
+-    ""mysql2"": ""^1.4.2"",
++    ""md5"": ""2.2.1"",
++    ""morgan"": ""1.9.0"",
++    ""mysql2"": ""1.4.2"",
+     ""node-serialize"": ""0.0.4"",
+-    ""passport"": ""^0.4.0"",
+-    ""passport-local"": ""^1.0.0"",
+-    ""sequelize"": ""^4.13.10"",
+-    ""winston"": ""^3.0.0"",
+-    ""x-xss-protection"": ""^1.1.0""
++    ""passport"": ""0.4.0"",
++    ""passport-local"": ""1.0.0"",
++    ""sequelize"": ""4.13.10"",
++    ""winston"": ""3.0.0"",
++    ""x-xss-protection"": ""1.1.0""
+   }
+ }
+",,false,,
+2,FF-DEP-37f84dc4,low,4,2,2,unpinned_deps,DEP-NPM-NOLOCK,No npm dependency lockfile,package.json,1,,No npm lockfile next to package.json.,"An unpinned dependency means the next install can pull a different, possibly compromised, version without anyone reviewing it.",commands,false,,,npm install --package-lock-only,false,,

@@ -1,0 +1,124 @@
+{
+  "tool": {
+    "name": "freefix",
+    "version": "0.1.0"
+  },
+  "scanned_at": "2026-12-16T15:58:50Z",
+  "inputs": {
+    "repo": "dvna",
+    "account_export": null,
+    "ignore_file": null
+  },
+  "ordering_rule": "score = exposure (16/8/4/2/1) × ease (3/2/1); ties: severity, detector, path, line",
+  "summary": {
+    "active": 2,
+    "suppressed": 0,
+    "by_severity": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 2
+    }
+  },
+  "stats": {
+    "files_scanned": 128,
+    "partially_scanned": [],
+    "skipped_binary": [
+      "docs/resources/appsecco.png",
+      "docs/resources/ci1.png",
+      "docs/resources/cover.png",
+      "docs/resources/dvna.png",
+      "docs/resources/idor1.png",
+      "docs/resources/info-dis.png",
+      "docs/resources/info-dis2.png",
+      "docs/resources/jse1.png",
+      "docs/resources/jse2.png",
+      "docs/resources/missing-fn-access.png",
+      "docs/resources/powered-by.png",
+      "docs/resources/rce.png",
+      "docs/resources/secmis1.png",
+      "docs/resources/sqli1.png",
+      "docs/resources/sqli2.png",
+      "docs/resources/xss1.png",
+      "docs/resources/xxe1.png",
+      "docs/resources/xxe2.png",
+      "public/assets/fa/fonts/FontAwesome.otf",
+      "public/assets/fa/fonts/fontawesome-webfont.eot",
+      "public/assets/fa/fonts/fontawesome-webfont.ttf",
+      "public/assets/fa/fonts/fontawesome-webfont.woff",
+      "public/assets/fa/fonts/fontawesome-webfont.woff2"
+    ],
+    "skipped_large": [],
+    "skipped_symlink": [],
+    "read_errors": [],
+    "detector_errors": {},
+    "duration_ms": 109
+  },
+  "findings": [
+    {
+      "id": "FF-DEP-79cf55f4",
+      "detector": "unpinned_deps",
+      "rule": "DEP-NPM-UNPINNED",
+      "title": "Unpinned npm dependencies",
+      "severity": "low",
+      "exposure": 2,
+      "ease": 3,
+      "score": 6,
+      "rank": 1,
+      "location": {
+        "kind": "file",
+        "path": "package.json",
+        "line": 16,
+        "field": null
+      },
+      "evidence": "\"bcrypt\": \"^1.0.3\", (+15 more: csurf@^1.9.0, ejs@^2.5.7, express@^4.16.2, express-fileupload@^0.4.0, express-session@^1.15.6, flash@^1.1.0, libxmljs@^0.19.1, md5@^2.2.1, morgan@^1.9.0, mysql2@^1.4.2, passport@^0.4.0, passport-local@^1.0.0, sequelize@^4.13.10, winston@^3.0.0, x-xss-protection@^1.1.0)",
+      "why": "An unpinned dependency means the next install can pull a different, possibly compromised, version without anyone reviewing it.",
+      "fix": {
+        "kind": "diff",
+        "diff": "diff --git a/package.json b/package.json\n--- a/package.json\n+++ b/package.json\n@@ -13,24 +13,24 @@\n   \"author\": \"sns\",\n   \"license\": \"MIT\",\n   \"dependencies\": {\n-    \"bcrypt\": \"^1.0.3\",\n-    \"csurf\": \"^1.9.0\",\n-    \"ejs\": \"^2.5.7\",\n-    \"express\": \"^4.16.2\",\n-    \"express-fileupload\": \"^0.4.0\",\n+    \"bcrypt\": \"1.0.3\",\n+    \"csurf\": \"1.9.0\",\n+    \"ejs\": \"2.5.7\",\n+    \"express\": \"4.16.2\",\n+    \"express-fileupload\": \"0.4.0\",\n     \"express-flash\": \"0.0.2\",\n-    \"express-session\": \"^1.15.6\",\n-    \"flash\": \"^1.1.0\",\n-    \"libxmljs\": \"^0.19.1\",\n+    \"express-session\": \"1.15.6\",\n+    \"flash\": \"1.1.0\",\n+    \"libxmljs\": \"0.19.1\",\n     \"mathjs\": \"3.10.1\",\n-    \"md5\": \"^2.2.1\",\n-    \"morgan\": \"^1.9.0\",\n-    \"mysql2\": \"^1.4.2\",\n+    \"md5\": \"2.2.1\",\n+    \"morgan\": \"1.9.0\",\n+    \"mysql2\": \"1.4.2\",\n     \"node-serialize\": \"0.0.4\",\n-    \"passport\": \"^0.4.0\",\n-    \"passport-local\": \"^1.0.0\",\n-    \"sequelize\": \"^4.13.10\",\n-    \"winston\": \"^3.0.0\",\n-    \"x-xss-protection\": \"^1.1.0\"\n+    \"passport\": \"0.4.0\",\n+    \"passport-local\": \"1.0.0\",\n+    \"sequelize\": \"4.13.10\",\n+    \"winston\": \"3.0.0\",\n+    \"x-xss-protection\": \"1.1.0\"\n   }\n }\n",
+        "applies": true,
+        "apply_root": "repo",
+        "apply_hint": null,
+        "commands": [],
+        "note": null
+      },
+      "also_matched": [],
+      "suppression": null
+    },
+    {
+      "id": "FF-DEP-37f84dc4",
+      "detector": "unpinned_deps",
+      "rule": "DEP-NPM-NOLOCK",
+      "title": "No npm dependency lockfile",
+      "severity": "low",
+      "exposure": 2,
+      "ease": 2,
+      "score": 4,
+      "rank": 2,
+      "location": {
+        "kind": "file",
+        "path": "package.json",
+        "line": 1,
+        "field": null
+      },
+      "evidence": "No npm lockfile next to package.json.",
+      "why": "An unpinned dependency means the next install can pull a different, possibly compromised, version without anyone reviewing it.",
+      "fix": {
+        "kind": "commands",
+        "diff": null,
+        "applies": false,
+        "apply_root": "repo",
+        "apply_hint": null,
+        "commands": [
+          "npm install --package-lock-only"
+        ],
+        "note": "Creates a lockfile from package.json; needs registry access."
+      },
+      "also_matched": [],
+      "suppression": null
+    }
+  ],
+  "suppressed": [],
+  "stale_suppressions": [],
+  "expired_suppressions": []
+}

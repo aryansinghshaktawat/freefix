@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>freefix report — vulnerable-flask-app</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px; background: #f4f6f8; color: #17212b;
+       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+       line-height: 1.45; }
+main { max-width: 1050px; margin: 0 auto; }
+h1 { margin: 0 0 4px 0; font-size: 28px; }
+h2 { margin: 28px 0 10px; font-size: 19px; }
+h3 { margin: 0; font-size: 17px; }
+h4 { margin: 10px 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: #55606d; }
+.sub { color: #55606d; margin: 0 0 12px; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+.pill { display: inline-block; border-radius: 999px; padding: 4px 11px; font-size: 13px; font-weight: 600; color: #fff; }
+.sev-critical { background: #b42318; }
+.sev-high { background: #d97706; }
+.sev-medium { background: #6d28d9; }
+.sev-low { background: #0369a1; }
+.note-box { background: #e8eff7; border-left: 4px solid #356fa8; padding: 10px 14px; margin: 14px 0; border-radius: 4px; }
+.clean { background: #e7f6ec; border: 1px solid #48a868; color: #14532d; padding: 18px; border-radius: 8px; font-size: 18px; font-weight: 600; margin: 18px 0; }
+.card { background: #fff; border: 1px solid #d8dee6; border-radius: 8px; padding: 16px 18px; margin: 14px 0; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+.card-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.rank { background: #17212b; color: #fff; border-radius: 5px; padding: 2px 8px; font-weight: 700; font-size: 13px; }
+.fid { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; color: #55606d; }
+.loc { color: #44515f; font-size: 13px; margin: 4px 0 8px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+pre { background: #0f1720; color: #e6edf3; padding: 10px 12px; border-radius: 6px; overflow-x: auto; font-size: 12px; line-height: 1.45; white-space: pre; margin: 8px 0; }
+pre.evidence { background: #18222d; }
+pre.diff span { display: block; white-space: pre; }
+pre.diff .add { color: #7ee787; }
+pre.diff .del { color: #ffa198; }
+pre.diff .hunk { color: #79c0ff; }
+pre.diff .meta { color: #c9d1d9; font-weight: 600; }
+pre.commands { background: #17212b; }
+.why { margin: 8px 0; }
+.badge { display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; margin: 4px 0; }
+.badge-ok { background: #e7f6ec; color: #14532d; border: 1px solid #48a868; }
+.badge-warn { background: #fff4e5; color: #7a3e00; border: 1px solid #d97706; }
+.badge-cmd { background: #eef2f6; color: #334155; border: 1px solid #94a3b8; }
+.muted { color: #55606d; font-size: 13px; }
+table { border-collapse: collapse; width: 100%; background: #fff; }
+th, td { border: 1px solid #d8dee6; padding: 7px 9px; text-align: left; vertical-align: top; font-size: 13px; }
+th { background: #e9eef4; }
+ul { margin: 8px 0; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+</style>
+</head>
+<body><main>
+<h1>freefix report</h1>
+<p class="sub">Repository: <strong>vulnerable-flask-app</strong> &middot; scanned 2026-12-16T15:58:50Z</p>
+<div class="pills">
+<span class="pill sev-critical">critical: 1</span>
+<span class="pill sev-high">high: 0</span>
+<span class="pill sev-medium">medium: 0</span>
+<span class="pill sev-low">low: 1</span>
+<span class="pill" style="background:#475569">suppressed: 0</span>
+</div>
+<div class="pills fix-status">
+<span class="badge badge-ok">1 apply with git apply</span>
+<span class="badge badge-warn">0 masked diffs (use freefix patch --reveal)</span>
+<span class="badge badge-cmd">1 commands only</span>
+</div>
+<h2>How this list is ordered</h2>
+<div class="note-box">score = exposure (16/8/4/2/1) × ease (3/2/1); ties: severity, detector, path, line</div>
+<h2>Findings</h2>
+<article class="card">
+<div class="card-head">
+<span class="rank">#1</span>
+<span class="pill sev-critical">critical</span>
+<h3>Flask debug mode enabled in app.run()</h3>
+<span class="fid">FF-DBG-28cdf616</span>
+</div>
+<div class="loc">app/app.py:339</div>
+<pre class="evidence"># app.run(debug = True, host = &#x27;0.0.0.0&#x27;, port = app_port)</pre>
+<p class="why">The Werkzeug debugger in a reachable production app can execute code and serves stack traces.</p>
+<h4>Diff</h4>
+<pre class="diff"><span class="meta">diff --git a/app/app.py b/app/app.py</span><span class="meta">--- a/app/app.py</span><span class="meta">+++ b/app/app.py</span><span class="hunk">@@ -336,4 +336,4 @@</span><span class="">     http_server = HTTPServer(WSGIContainer(app))</span><span class="">     http_server.listen(app_port)</span><span class="">     IOLoop.instance().start()</span><span class="del">-    # app.run(debug = True, host = &#x27;0.0.0.0&#x27;, port = app_port)</span><span class="add">+    # app.run(debug=False, host = &#x27;0.0.0.0&#x27;, port = app_port)</span></pre>
+<span class="badge badge-ok">applies with git apply</span>
+</article>
+<article class="card">
+<div class="card-head">
+<span class="rank">#2</span>
+<span class="pill sev-low">low</span>
+<h3>No Python dependency lockfile</h3>
+<span class="fid">FF-DEP-d3754481</span>
+</div>
+<div class="loc">app/requirements.txt:1</div>
+<pre class="evidence">No Python lockfile (poetry.lock, Pipfile.lock, pdm.lock, uv.lock or hashed requirements) found for app/requirements.txt.</pre>
+<p class="why">An unpinned dependency means the next install can pull a different, possibly compromised, version without anyone reviewing it.</p>
+<span class="badge badge-cmd">commands only</span>
+<p class="muted">Note: pip-compile needs network access to resolve versions and cannot be generated offline.</p>
+<h4>Follow-up commands</h4>
+<pre class="commands">pip install pip-tools &amp;&amp; pip-compile --generate-hashes -o requirements.txt requirements.in</pre>
+</article>
+<p>All 2 active findings are shown above; the full machine-readable list is in findings.json / findings.csv.</p>
+<h2>Suppressed findings</h2>
+<p class="muted">No suppressed findings.</p>
+<h2>Stale and expired suppressions</h2>
+<p class="muted">None.</p>
+<h2>Scan stats</h2>
+<ul>
+<li>Files scanned: 18</li>
+<li>Duration: 43 ms</li>
+<li>Partially scanned: none</li>
+<li>Skipped binary: app/test.db</li>
+<li>Skipped large: none</li>
+<li>Skipped symlink: none</li>
+<li>Read errors: none</li>
+<li>Detector errors: none</li>
+</ul>
+<h2>What this scanner does not check</h2>
+<ul>
+<li>git history (only the current working tree is scanned)</li>
+<li>files larger than 20 MB (only files up to 2 MB get a full scan)</li>
+<li>secrets that are split, concatenated, encoded, or otherwise obfuscated</li>
+<li>token formats beyond AWS, GitHub, Slack and Stripe</li>
+<li>cloud providers other than AWS</li>
+<li>infrastructure as code (Terraform, CloudFormation)</li>
+<li>secrets inside container images</li>
+<li>transitive dependency vulnerabilities</li>
+<li>IAM policies attached to users or roles (only the account export fields modelled here)</li>
+<li>pyproject.toml/Poetry dependency pins</li>
+<li>Yarn/pnpm lock drift</li>
+<li>live verification of keys (the scanner works offline and treats every hit as live)</li>
+</ul>
+<p class="muted">Suppression entries: ignore.yml. Export diffs are desired-state snapshots; run the AWS CLI commands to change the live account.</p>
+</main></body></html>

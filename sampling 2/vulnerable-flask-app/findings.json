@@ -1,0 +1,102 @@
+{
+  "tool": {
+    "name": "freefix",
+    "version": "0.1.0"
+  },
+  "scanned_at": "2026-12-16T15:58:50Z",
+  "inputs": {
+    "repo": "vulnerable-flask-app",
+    "account_export": null,
+    "ignore_file": null
+  },
+  "ordering_rule": "score = exposure (16/8/4/2/1) × ease (3/2/1); ties: severity, detector, path, line",
+  "summary": {
+    "active": 2,
+    "suppressed": 0,
+    "by_severity": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 1
+    }
+  },
+  "stats": {
+    "files_scanned": 18,
+    "partially_scanned": [],
+    "skipped_binary": [
+      "app/test.db"
+    ],
+    "skipped_large": [],
+    "skipped_symlink": [],
+    "read_errors": [],
+    "detector_errors": {},
+    "duration_ms": 43
+  },
+  "findings": [
+    {
+      "id": "FF-DBG-28cdf616",
+      "detector": "debug_in_prod",
+      "rule": "DBG-FLASK-RUN",
+      "title": "Flask debug mode enabled in app.run()",
+      "severity": "critical",
+      "exposure": 16,
+      "ease": 3,
+      "score": 48,
+      "rank": 1,
+      "location": {
+        "kind": "file",
+        "path": "app/app.py",
+        "line": 339,
+        "field": null
+      },
+      "evidence": "# app.run(debug = True, host = '0.0.0.0', port = app_port)",
+      "why": "The Werkzeug debugger in a reachable production app can execute code and serves stack traces.",
+      "fix": {
+        "kind": "diff",
+        "diff": "diff --git a/app/app.py b/app/app.py\n--- a/app/app.py\n+++ b/app/app.py\n@@ -336,4 +336,4 @@\n     http_server = HTTPServer(WSGIContainer(app))\n     http_server.listen(app_port)\n     IOLoop.instance().start()\n-    # app.run(debug = True, host = '0.0.0.0', port = app_port)\n+    # app.run(debug=False, host = '0.0.0.0', port = app_port)\n",
+        "applies": true,
+        "apply_root": "repo",
+        "apply_hint": null,
+        "commands": [],
+        "note": null
+      },
+      "also_matched": [],
+      "suppression": null
+    },
+    {
+      "id": "FF-DEP-d3754481",
+      "detector": "unpinned_deps",
+      "rule": "DEP-PY-NOLOCK",
+      "title": "No Python dependency lockfile",
+      "severity": "low",
+      "exposure": 2,
+      "ease": 2,
+      "score": 4,
+      "rank": 2,
+      "location": {
+        "kind": "file",
+        "path": "app/requirements.txt",
+        "line": 1,
+        "field": null
+      },
+      "evidence": "No Python lockfile (poetry.lock, Pipfile.lock, pdm.lock, uv.lock or hashed requirements) found for app/requirements.txt.",
+      "why": "An unpinned dependency means the next install can pull a different, possibly compromised, version without anyone reviewing it.",
+      "fix": {
+        "kind": "commands",
+        "diff": null,
+        "applies": false,
+        "apply_root": "repo",
+        "apply_hint": null,
+        "commands": [
+          "pip install pip-tools && pip-compile --generate-hashes -o requirements.txt requirements.in"
+        ],
+        "note": "pip-compile needs network access to resolve versions and cannot be generated offline."
+      },
+      "also_matched": [],
+      "suppression": null
+    }
+  ],
+  "suppressed": [],
+  "stale_suppressions": [],
+  "expired_suppressions": []
+}

@@ -1,0 +1,12 @@
+rank,id,severity,score,exposure,ease,detector,rule,title,path,line,field,evidence,why,fix_kind,fix_applies,apply_hint,diff,commands,suppressed,suppression_reason,suppression_owner
+1,FF-DBG-28cdf616,critical,48,16,3,debug_in_prod,DBG-FLASK-RUN,Flask debug mode enabled in app.run(),app/app.py,339,,"# app.run(debug = True, host = '0.0.0.0', port = app_port)",The Werkzeug debugger in a reachable production app can execute code and serves stack traces.,diff,true,,"diff --git a/app/app.py b/app/app.py
+--- a/app/app.py
++++ b/app/app.py
+@@ -336,4 +336,4 @@
+     http_server = HTTPServer(WSGIContainer(app))
+     http_server.listen(app_port)
+     IOLoop.instance().start()
+-    # app.run(debug = True, host = '0.0.0.0', port = app_port)
++    # app.run(debug=False, host = '0.0.0.0', port = app_port)
+",,false,,
+2,FF-DEP-d3754481,low,4,2,2,unpinned_deps,DEP-PY-NOLOCK,No Python dependency lockfile,app/requirements.txt,1,,"No Python lockfile (poetry.lock, Pipfile.lock, pdm.lock, uv.lock or hashed requirements) found for app/requirements.txt.","An unpinned dependency means the next install can pull a different, possibly compromised, version without anyone reviewing it.",commands,false,,,pip install pip-tools && pip-compile --generate-hashes -o requirements.txt requirements.in,false,,
