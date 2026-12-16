@@ -1,0 +1,6 @@
+# freefix suppressions: every entry needs a reason
+ignore:
+  - id: FF-DEP-00000000
+    reason: "explain why this is acceptable, in a full sentence"
+    owner: your-name
+    expires: 2027-03-31

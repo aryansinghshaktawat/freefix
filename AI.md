@@ -1,0 +1,8 @@
+# AI use
+
+- Planning: worked from `PLAN.md` (the supplied build plan); no separate planning model call was made in this session.
+- Code (what I kept): implemented the core data/safety modules, walker/parsers, policy module, all six detectors, diff builder, engine, reports and CLI with DeepSeek V4.1 Flash in OpenCode. The test suite under `tests/` covers the must-finds, clean repo, robustness, leak gate and diff application. After the gaps review I added GitHub/Slack/Stripe token rules, 2–20 MB partial scanning, the provided jsonpos/gitignore API aliases, the fake PEM fixture and tab-indentation rejection; `ai-log.txt` records each rejected/changed suggestion.
+- Threw away: my first `.env` evidence renderer masked the entire `DATABASE_URL` value instead of just the password, and my first deduplication pass merged the repo-level `DEP-PY-NOLOCK` finding into the same-line unpinned finding. I fixed both: URL evidence masks only the password span, and NOLOCK findings stay distinct.
+- Not AI: the policy decisions in `POLICY.md` and the priority weights are the plan's proposed choices implemented by the model; the human submitter should review and take ownership of them before the call.
+- One false positive the model's suggestion produced: a 60-character base64 `PUBLIC_KEY` constant was flagged by `SEC-ENTROPY` because `PUBLIC_KEY` matched the sensitive-key rule. I fixed `policy.py` to exclude public keys, fingerprints, checksums, digests, hashes and revisions, and re-ran the reproduction to confirm it is clean.
+- No real secrets were pasted into any prompt; fixture values are invented.

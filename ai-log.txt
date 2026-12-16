@@ -1,0 +1,5 @@
+# One line per model suggestion rejected or changed: what, why, what I did instead.
+- Initial .env evidence renderer masked the whole DATABASE_URL value; spec says only the password is masked. Fixed by masking the password span and skipping already-masked URL passwords in redact_text.
+- Initial dedup merged repo-level DEP-PY-NOLOCK into the same-line DEP-PY-UNPINNED finding; kept NOLOCK findings distinct because they have a different fix shape.
+- SEC-ENTROPY initially flagged a 60-char base64 PUBLIC_KEY constant as a secret; added policy exclusions for public keys, fingerprints, checksums, digests, hashes and revisions.
+- Added the updated size tiers: 2-20 MB files are streamed for linear-time checks only; over 20 MB skipped without reading.
